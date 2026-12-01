@@ -131,9 +131,11 @@ backend/
   stats.py         monthly totals used by budgets and trends
   forecast.py      runs the exported forecast model
   scanner.py       receipt scanning prompt, schema and parsing
+  observability.py /health and JSON request logging
   importer.py      bank CSV parsing
   categories.py    categories and merchant keywords
   routers/         endpoints, one file per feature
+  perf/            seed data, load test and results
   tests/
 ml/
   data.py          synthetic spending data
@@ -142,23 +144,55 @@ ml/
 evals/receipts/
   generate.py      draws the labeled test receipts
   run_eval.py      scores the scanner against them
-frontend/src/
-  pages/
-  components/
-  api/             functions that call the backend
+frontend/
+  src/pages/
+  src/components/
+  src/api/         typed client; schema.d.ts is generated from the backend
+  e2e/             Playwright flows
+  a11y/            Lighthouse and axe audit, before and after
 ```
 
 ## Tests
 
+| Suite | Tests | Runs |
+|---|---|---|
+| Backend (pytest) | 80 | against Postgres 16 in CI |
+| Receipt eval logic (pytest, fake model) | 12 | in CI, no API calls |
+| Frontend unit (Vitest + Testing Library) | 40 | jsdom, API mocked |
+| End to end (Playwright) | 5 | real backend and production build in Chromium |
+
 ```bash
-cd backend
-pip install -r requirements.txt -r requirements-dev.txt
-pytest
+cd backend && pip install -r requirements.txt -r requirements-dev.txt && pytest
+cd frontend && npm ci && npm test && npx playwright test
 ```
 
-By default the tests use SQLite. Set `DATABASE_URL` to a Postgres URL to run them on Postgres (that's what CI does). The receipt tests use a fake client so they don't call the real API.
+Backend tests use SQLite by default. Set `DATABASE_URL` to a Postgres URL to run them on Postgres, which is what CI does.
 
-GitHub Actions runs three jobs on every push: the backend tests against Postgres 16, a frontend build, and a `docker compose build`.
+GitHub Actions runs on every push: backend tests, a strict TypeScript check, the Vitest suite, the Playwright flows, a check that the frontend's API types still match the backend's OpenAPI schema, and a `docker compose build`.
+
+## Accessibility
+
+Every page was audited with Lighthouse and axe-core against WCAG 2.2 AA (`frontend/a11y/`). The average Lighthouse accessibility score went from 90.4 to 100, and axe went from 14 violations on 77 elements to 0. Details and what was checked by hand are in `frontend/a11y/after.md`.
+
+axe runs in CI two ways, and any violation fails the build:
+- Vitest runs axe on every page and on the import review screen (jsdom, so color contrast is skipped there)
+- Playwright runs axe in a real browser at each step of the end-to-end flows, which includes color contrast
+
+## Performance
+
+`GET /health` checks the database, and every request is logged as one JSON line with a request id, path, route, status and duration. The request id is also returned in an `X-Request-ID` header.
+
+`backend/perf/load_test.py` calls the main endpoints 200 times each for a seeded user with 2 years of data (2,280 expenses) on Postgres:
+
+| Endpoint | p95 before | p95 after |
+|---|---|---|
+| `GET /expenses/` | 58.4 ms | 3.0 ms |
+| `GET /expenses/dashboard` | 49.3 ms | 2.7 ms |
+| `GET /insights/trends` | 3.6 ms | 2.6 ms |
+| `GET /budgets/` | 3.1 ms | 2.3 ms |
+| `GET /insights/forecast` | 3.4 ms | 2.5 ms |
+
+The expense list returned every row the user had ever entered (400 KB). The query itself took 0.4 ms, but building, validating and encoding 2,280 rows did not. It now returns pages of 50, with totals worked out in SQL. The dashboard was summing every row in Python and now uses `SUM`/`GROUP BY`. Full results are in `backend/perf/before.md` and `after.md`. These were measured on a laptop, so the absolute numbers will differ elsewhere.
 
 ## Deploying
 
