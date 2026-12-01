@@ -20,7 +20,7 @@ export default defineConfig({
     {
       command: `rm -f e2e.db && ${python} -m uvicorn main:app --port ${API_PORT}`,
       cwd: '../backend',
-      url: `http://localhost:${API_PORT}/`,
+      url: `http://localhost:${API_PORT}/health`,
       env: { SECRET_KEY: 'e2e-only', DATABASE_URL: 'sqlite:///./e2e.db', CORS_ORIGINS: `http://localhost:${WEB_PORT}` },
       reuseExistingServer: !process.env.CI,
     },
