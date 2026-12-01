@@ -56,15 +56,15 @@ export default function Budgets() {
             placeholder={existing ? String(existing.monthly_limit) : '200'} className={`${inputCls} w-36`} />
         </label>
         <button type="submit" disabled={saving}
-          className="bg-sky-600 hover:bg-sky-700 text-white font-semibold rounded-lg px-4 py-2 text-sm transition disabled:opacity-50">
+          className="bg-sky-700 hover:bg-sky-800 text-white font-semibold rounded-lg px-4 py-2 text-sm transition disabled:opacity-50">
           {saving ? 'Saving...' : existing ? 'Update budget' : 'Add budget'}
         </button>
-        {error && <p className="w-full text-sm text-red-600">{error}</p>}
+        {error && <p className="w-full text-sm text-red-700">{error}</p>}
       </form>
 
       <div className="bg-white rounded-xl border border-gray-200 p-6">
         {loading ? (
-          <p className="text-gray-400 text-sm">Loading...</p>
+          <p className="text-gray-500 text-sm">Loading...</p>
         ) : budgets.length === 0 ? (
           <p className="text-gray-500 text-sm">No budgets yet. Add one above to start tracking.</p>
         ) : (

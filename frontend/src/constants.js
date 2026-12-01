@@ -25,7 +25,7 @@ export const money = (n) =>
 export const CHART_BLUE = '#2a78d6'
 
 export const STATUS = {
-  ok: { color: '#0ca30c', label: 'On track', text: 'text-green-700' },
-  warning: { color: '#fab219', label: 'Close to limit', text: 'text-amber-700' },
-  over: { color: '#d03b3b', label: 'Over budget', text: 'text-red-700' },
+  ok: { color: '#15803d', label: 'On track', text: 'text-green-700' },
+  warning: { color: '#b45309', label: 'Close to limit', text: 'text-amber-700' },
+  over: { color: '#b91c1c', label: 'Over budget', text: 'text-red-700' },
 }

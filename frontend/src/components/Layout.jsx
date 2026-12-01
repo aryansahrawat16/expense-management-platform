@@ -25,7 +25,7 @@ export default function Layout({ children }) {
       <aside className="w-56 bg-white border-r border-gray-200 flex flex-col">
         <div className="px-6 py-5 border-b border-gray-100">
           <div className="flex items-center gap-2">
-            <Wallet size={22} className="text-sky-600" />
+            <Wallet size={22} className="text-sky-700" />
             <span className="font-bold text-gray-900 text-lg">Expenses</span>
           </div>
         </div>
@@ -48,7 +48,7 @@ export default function Layout({ children }) {
           <div className="px-3 py-2 text-xs text-gray-500 font-medium truncate">{user?.name}</div>
           <button
             onClick={handleLogout}
-            className="flex items-center gap-3 w-full px-3 py-2 rounded-lg text-sm text-gray-600 hover:bg-red-50 hover:text-red-600 transition"
+            className="flex items-center gap-3 w-full px-3 py-2 rounded-lg text-sm text-gray-600 hover:bg-red-50 hover:text-red-700 transition"
           >
             <LogOut size={18} />
             Sign Out

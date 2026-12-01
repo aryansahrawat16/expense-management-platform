@@ -88,11 +88,11 @@ export default function Recurring() {
         </label>
         <div className="sm:col-span-2 flex items-end">
           <button type="submit" disabled={saving}
-            className="w-full bg-sky-600 hover:bg-sky-700 text-white font-semibold rounded-lg px-4 py-2 text-sm transition disabled:opacity-50">
+            className="w-full bg-sky-700 hover:bg-sky-800 text-white font-semibold rounded-lg px-4 py-2 text-sm transition disabled:opacity-50">
             {saving ? 'Adding...' : 'Add recurring'}
           </button>
         </div>
-        {error && <p className="sm:col-span-6 text-sm text-red-600">{error}</p>}
+        {error && <p className="sm:col-span-6 text-sm text-red-700">{error}</p>}
       </form>
 
       <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
@@ -102,9 +102,9 @@ export default function Recurring() {
           </div>
         )}
         {loading ? (
-          <p className="p-6 text-sm text-gray-400">Loading...</p>
+          <p className="p-6 text-sm text-gray-500">Loading...</p>
         ) : items.length === 0 ? (
-          <div className="p-10 text-center text-gray-400">
+          <div className="p-10 text-center text-gray-500">
             <Repeat size={36} className="mx-auto mb-2 opacity-30" />
             <p className="font-medium">No recurring expenses yet</p>
           </div>
@@ -121,11 +121,11 @@ export default function Recurring() {
                 <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${CATEGORY_COLORS[r.category]}`}>{r.category}</span>
                 <span className="w-20 text-right font-semibold text-gray-900">{money(r.amount)}</span>
                 <button onClick={() => toggle(r)} aria-label={r.active ? `Pause ${r.title}` : `Resume ${r.title}`}
-                  className="p-1.5 rounded-lg text-gray-400 hover:text-sky-600 hover:bg-sky-50 transition">
+                  className="p-1.5 rounded-lg text-gray-500 hover:text-sky-700 hover:bg-sky-50 transition">
                   {r.active ? <Pause size={16} /> : <Play size={16} />}
                 </button>
                 <button onClick={() => remove(r)} aria-label={`Delete ${r.title}`}
-                  className="p-1.5 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 transition">
+                  className="p-1.5 rounded-lg text-gray-500 hover:text-red-700 hover:bg-red-50 transition">
                   <Trash2 size={16} />
                 </button>
               </li>
@@ -133,7 +133,7 @@ export default function Recurring() {
           </ul>
         )}
       </div>
-      <p className="text-xs text-gray-400">Deleting a recurring expense stops future charges. Charges already added stay in your expense history.</p>
+      <p className="text-xs text-gray-500">Deleting a recurring expense stops future charges. Charges already added stay in your expense history.</p>
     </div>
   )
 }

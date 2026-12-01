@@ -63,13 +63,13 @@ export default function Import() {
       </div>
 
       <label className="flex flex-col items-center justify-center gap-2 bg-white border-2 border-dashed border-gray-300 rounded-xl p-8 cursor-pointer hover:border-sky-400 hover:bg-sky-50/40 transition">
-        <Upload size={28} className="text-gray-400" />
+        <Upload size={28} className="text-gray-500" />
         <span className="text-sm font-medium text-gray-700">{busy && !preview ? 'Reading file...' : 'Choose a CSV file'}</span>
-        <span className="text-xs text-gray-400">Max 2 MB, up to 2,000 transactions</span>
+        <span className="text-xs text-gray-500">Max 2 MB, up to 2,000 transactions</span>
         <input type="file" accept=".csv,text/csv" onChange={handleFile} className="sr-only" />
       </label>
 
-      {error && <div className="bg-red-50 text-red-600 text-sm rounded-lg px-4 py-2">{error}</div>}
+      {error && <div className="bg-red-50 text-red-700 text-sm rounded-lg px-4 py-2">{error}</div>}
 
       {preview && (
         <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
@@ -80,7 +80,7 @@ export default function Import() {
               <span>- {preview.rows.length} expenses found, {preview.skipped} skipped ({preview.detected_format})</span>
             </div>
             <button onClick={handleImport} disabled={busy || selected.length === 0}
-              className="bg-sky-600 hover:bg-sky-700 text-white font-semibold rounded-lg px-4 py-2 text-sm transition disabled:opacity-50">
+              className="bg-sky-700 hover:bg-sky-800 text-white font-semibold rounded-lg px-4 py-2 text-sm transition disabled:opacity-50">
               {busy ? 'Importing...' : `Import ${selected.length} expense${selected.length !== 1 ? 's' : ''} (${money(selected.reduce((s, r) => s + r.amount, 0))})`}
             </button>
           </div>

@@ -5,3 +5,13 @@
 body {
   @apply bg-gray-50 text-gray-900 antialiased;
 }
+
+::placeholder {
+  color: #6b7280;
+  opacity: 1;
+}
+
+:focus-visible {
+  outline: 2px solid #0369a1;
+  outline-offset: 2px;
+}

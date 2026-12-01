@@ -73,7 +73,7 @@ export default function AddExpense() {
       {canScan && (
         <label className={`mb-4 flex items-center gap-3 bg-white border border-gray-200 rounded-xl p-4 transition ${scanning ? 'opacity-70' : 'cursor-pointer hover:border-sky-400'}`}>
           <div className="p-2.5 rounded-lg bg-sky-50">
-            {scanning ? <Loader2 size={20} className="text-sky-600 animate-spin" /> : <Camera size={20} className="text-sky-600" />}
+            {scanning ? <Loader2 size={20} className="text-sky-700 animate-spin" /> : <Camera size={20} className="text-sky-700" />}
           </div>
           <div>
             <p className="text-sm font-semibold text-gray-900">{scanning ? 'Reading your receipt...' : 'Scan a receipt'}</p>
@@ -85,7 +85,7 @@ export default function AddExpense() {
 
       <div className="bg-white rounded-xl border border-gray-200 p-6">
         <form onSubmit={handleSubmit} className="space-y-4">
-          {error && <div className="bg-red-50 text-red-600 text-sm rounded-lg px-4 py-2">{error}</div>}
+          {error && <div className="bg-red-50 text-red-700 text-sm rounded-lg px-4 py-2">{error}</div>}
           {scanned && (
             <div className="flex items-center gap-2 bg-sky-50 text-sky-800 text-sm rounded-lg px-4 py-2">
               <Check size={16} aria-hidden="true" /> Filled in from the receipt, double check before saving.
@@ -116,7 +116,7 @@ export default function AddExpense() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="notes">Notes <span className="text-gray-400 font-normal">(optional)</span></label>
+            <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="notes">Notes <span className="text-gray-500 font-normal">(optional)</span></label>
             <textarea id="notes" value={form.notes} onChange={set('notes')} rows={3} className={`${fieldCls} resize-none`} placeholder="Any extra details..." />
           </div>
 
@@ -126,7 +126,7 @@ export default function AddExpense() {
               Cancel
             </button>
             <button type="submit" disabled={loading}
-              className="flex-1 bg-sky-600 hover:bg-sky-700 text-white font-semibold rounded-lg py-2 text-sm transition disabled:opacity-50">
+              className="flex-1 bg-sky-700 hover:bg-sky-800 text-white font-semibold rounded-lg py-2 text-sm transition disabled:opacity-50">
               {loading ? 'Saving...' : isEdit ? 'Save Changes' : 'Add Expense'}
             </button>
           </div>

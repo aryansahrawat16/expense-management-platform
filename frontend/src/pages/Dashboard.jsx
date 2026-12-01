@@ -59,7 +59,7 @@ export default function Dashboard() {
     }
   }, [paramKey])
 
-  if (loading) return <div className="flex items-center justify-center h-64 text-gray-400">Loading...</div>
+  if (loading) return <div className="flex items-center justify-center h-64 text-gray-500">Loading...</div>
   if (!stats) return null
 
   const hasFilters = Object.keys(activeParams).length > 0
@@ -73,7 +73,7 @@ export default function Dashboard() {
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
           {updatedAt && (
-            <p className="flex items-center gap-1.5 text-xs text-gray-400 mt-1">
+            <p className="flex items-center gap-1.5 text-xs text-gray-500 mt-1">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               Updated {updatedAt.toLocaleTimeString()}
             </p>
@@ -103,11 +103,11 @@ export default function Dashboard() {
         <div className="bg-white rounded-xl border border-gray-200 p-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-semibold text-gray-800">This Month's Budgets</h2>
-            <Link to="/budgets" className="text-xs font-medium text-sky-600 hover:underline">Manage</Link>
+            <Link to="/budgets" className="text-xs font-medium text-sky-700 hover:underline">Manage</Link>
           </div>
           {budgets.length === 0 ? (
             <p className="text-sm text-gray-500">
-              No budgets yet. <Link to="/budgets" className="text-sky-600 hover:underline">Set a monthly limit</Link> for a category to track it here.
+              No budgets yet. <Link to="/budgets" className="text-sky-700 hover:underline">Set a monthly limit</Link> for a category to track it here.
             </p>
           ) : (
             <BudgetBars budgets={budgets} />
@@ -130,7 +130,7 @@ export default function Dashboard() {
           {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
         </select>
         <input type="date" aria-label="From date" value={filters.start_date} onChange={setFilter('start_date')} className={inputCls} />
-        <span className="text-gray-400 text-sm">to</span>
+        <span className="text-gray-500 text-sm">to</span>
         <input type="date" aria-label="To date" value={filters.end_date} onChange={setFilter('end_date')} className={inputCls} />
         {hasFilters && (
           <button onClick={() => setFilters({ category: '', start_date: '', end_date: '' })}
@@ -147,7 +147,7 @@ export default function Dashboard() {
       </div>
 
       {stats.category_breakdown.length === 0 ? (
-        <div className="bg-white rounded-xl border border-gray-200 p-12 text-center text-gray-400">
+        <div className="bg-white rounded-xl border border-gray-200 p-12 text-center text-gray-500">
           <Receipt size={40} className="mx-auto mb-3 opacity-30" />
           <p className="font-medium">{hasFilters ? 'No expenses match these filters' : 'No expenses yet'}</p>
           <p className="text-sm mt-1">{hasFilters ? 'Try a different category or date range' : 'Add an expense and it will show up here'}</p>

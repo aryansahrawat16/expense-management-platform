@@ -19,7 +19,7 @@ export default function BudgetBars({ budgets, onDelete }) {
                 </span>
                 {onDelete && (
                   <button onClick={() => onDelete(b)} aria-label={`Remove ${b.category} budget`}
-                    className="p-1 rounded text-gray-400 hover:text-red-600 hover:bg-red-50 transition">
+                    className="p-1 rounded text-gray-500 hover:text-red-700 hover:bg-red-50 transition">
                     <Trash2 size={14} />
                   </button>
                 )}

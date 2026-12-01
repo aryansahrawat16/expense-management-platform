@@ -54,7 +54,7 @@ export default function Expenses() {
           <button onClick={handleExport} className="flex items-center gap-2 px-4 py-2 text-sm bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition text-gray-700">
             <Download size={16} /> Export CSV
           </button>
-          <Link to="/add" className="flex items-center gap-2 px-4 py-2 text-sm bg-sky-600 text-white rounded-lg hover:bg-sky-700 transition font-medium">
+          <Link to="/add" className="flex items-center gap-2 px-4 py-2 text-sm bg-sky-700 text-white rounded-lg hover:bg-sky-800 transition font-medium">
             + Add Expense
           </Link>
         </div>
@@ -83,7 +83,7 @@ export default function Expenses() {
             className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
           <input type="date" value={filters.end_date} onChange={e => setFilters(f => ({ ...f, end_date: e.target.value }))}
             className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
-          <button onClick={applyFilters} className="bg-sky-600 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-sky-700 transition">
+          <button onClick={applyFilters} className="bg-sky-700 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-sky-800 transition">
             Apply
           </button>
         </div>
@@ -91,9 +91,9 @@ export default function Expenses() {
 
       <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
         {loading ? (
-          <div className="text-center py-12 text-gray-400">Loading...</div>
+          <div className="text-center py-12 text-gray-500">Loading...</div>
         ) : expenses.length === 0 ? (
-          <div className="text-center py-12 text-gray-400">
+          <div className="text-center py-12 text-gray-500">
             <p className="font-medium">No expenses found</p>
             <p className="text-sm mt-1">{hasFilters ? 'Try adjusting your filters' : 'Add your first expense!'}</p>
           </div>
@@ -113,7 +113,7 @@ export default function Expenses() {
                 <tr key={e.id} className="hover:bg-gray-50 transition">
                   <td className="px-4 py-3">
                     <div className="font-medium text-gray-900">{e.title}</div>
-                    {e.notes && <div className="text-xs text-gray-400 mt-0.5 truncate max-w-xs">{e.notes}</div>}
+                    {e.notes && <div className="text-xs text-gray-500 mt-0.5 truncate max-w-xs">{e.notes}</div>}
                   </td>
                   <td className="px-4 py-3">
                     <span className={`inline-block px-2 py-0.5 rounded-full text-xs font-medium ${CATEGORY_COLORS[e.category] || 'bg-gray-100 text-gray-600'}`}>
@@ -124,11 +124,11 @@ export default function Expenses() {
                   <td className="px-4 py-3 text-right font-semibold text-gray-900">${e.amount.toFixed(2)}</td>
                   <td className="px-4 py-3">
                     <div className="flex items-center justify-end gap-1">
-                      <Link to={`/edit/${e.id}`} className="p-1.5 rounded-lg text-gray-400 hover:text-sky-600 hover:bg-sky-50 transition">
+                      <Link to={`/edit/${e.id}`} className="p-1.5 rounded-lg text-gray-500 hover:text-sky-700 hover:bg-sky-50 transition">
                         <Pencil size={15} />
                       </Link>
                       <button onClick={() => handleDelete(e.id)} disabled={deleting === e.id}
-                        className="p-1.5 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 transition disabled:opacity-40">
+                        className="p-1.5 rounded-lg text-gray-500 hover:text-red-700 hover:bg-red-50 transition disabled:opacity-40">
                         <Trash2 size={15} />
                       </button>
                     </div>
