@@ -20,7 +20,7 @@ export default function ChartFigure({ summary, columns, rows, children, tableTit
               {open ? 'Hide table' : 'Show as table'}
             </button>
           </figcaption>
-          <div id={`${id}-table`} hidden={!open} className="mt-2 overflow-x-auto">
+          <div id={`${id}-table`} hidden={!open} className="relative mt-2 overflow-x-auto">
             <table className="w-full text-sm">
               <caption className="sr-only">{tableTitle}</caption>
               <thead className="text-xs text-gray-600 text-left">

@@ -90,7 +90,7 @@ export default function Import() {
               {busy ? 'Importing...' : `Import ${selected.length} expense${selected.length !== 1 ? 's' : ''} (${money(selected.reduce((s, r) => s + r.amount, 0))})`}
             </button>
           </div>
-          <div className="overflow-x-auto">
+          <div className="relative overflow-x-auto">
             <table className="w-full text-sm">
               <caption className="sr-only">Transactions found in the file. Uncheck any you don't want to import.</caption>
               <thead className="bg-gray-50 text-gray-500 uppercase text-xs">

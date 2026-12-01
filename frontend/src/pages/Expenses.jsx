@@ -56,9 +56,9 @@ export default function Expenses() {
   return (
     <div className="space-y-6">
       <p role="status" className="sr-only">{announcement}</p>
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold text-gray-900">Expenses</h1>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <button onClick={handleExport} className="flex items-center gap-2 px-4 py-2 text-sm bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition text-gray-700">
             <Download size={16} aria-hidden="true" /> Export CSV
           </button>
@@ -101,7 +101,7 @@ export default function Expenses() {
         </div>
       </div>
 
-      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+      <div className="relative bg-white rounded-xl border border-gray-200 overflow-x-auto">
         {loading ? (
           <div role="status" className="text-center py-12 text-gray-500">Loading expenses...</div>
         ) : expenses.length === 0 ? (

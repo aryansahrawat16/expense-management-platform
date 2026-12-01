@@ -68,4 +68,6 @@ Automated tools only catch part of WCAG, so these were checked in Chrome with th
 - The import upload box shows a focus ring when tabbed to, the review table has a caption, and each checkbox and dropdown is named after its row ("Include Starbucks", "Category for Starbucks")
 - The import result ("2 transactions found, 1 skipped") is announced through a status region
 
-Not tested: a real screen reader (VoiceOver or NVDA) and zoom to 400% / narrow screens. The sidebar layout isn't responsive yet.
+- At 320px wide (the same as 400% zoom) every page fits without sideways scrolling. The sidebar turns into a Menu button (`aria-expanded`, closes after picking a page) and wide tables scroll inside their own box
+
+Not tested: a real screen reader (VoiceOver or NVDA).
