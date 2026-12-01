@@ -3,6 +3,7 @@ from datetime import date
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 from database import get_db
+from forecast import WINDOW, predict
 from recurring import get_synced_user
 from stats import pct_change, shift_month, spending_by_month
 import models, schemas
@@ -50,4 +51,21 @@ def trends(months: int = Query(6, ge=2, le=24), db: Session = Depends(get_db),
         change_pct=pct_change(this_total, last_total),
         projected_month_total=round(projected, 2),
         categories=categories,
+    )
+
+
+@router.get("/forecast", response_model=schemas.Forecast)
+def forecast(db: Session = Depends(get_db), user: models.User = Depends(get_synced_user)):
+    # this month isn't over yet, so the inputs are the 6 complete months before it
+    today = date.today()
+    by_month = spending_by_month(db, user.id, shift_month(today, -WINDOW))
+    history = []
+    for offset in range(WINDOW, 0, -1):
+        m = shift_month(today, -offset)
+        history.append(sum(by_month.get((m.year, m.month), {}).values()))
+
+    prediction = predict(history, today.month)
+    return schemas.Forecast(
+        month=f"{today.year}-{today.month:02d}",
+        predicted_total=None if prediction is None else round(prediction, 2),
     )

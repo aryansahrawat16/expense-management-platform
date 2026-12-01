@@ -111,6 +111,11 @@ class Trends(BaseModel):
     categories: list[CategoryChange]
 
 
+class Forecast(BaseModel):
+    month: str
+    predicted_total: Optional[float]
+
+
 class RecurringCreate(BaseModel):
     title: str = Field(min_length=1, max_length=200)
     amount: float = Field(gt=0, le=1_000_000)
