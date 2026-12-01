@@ -75,7 +75,7 @@ export default function AddExpense() {
       {canScan && (
         <label className={`mb-4 flex items-center gap-3 bg-white border border-gray-200 rounded-xl p-4 transition ${scanning ? 'opacity-70' : 'cursor-pointer hover:border-sky-400'}`}>
           <div className="p-2.5 rounded-lg bg-sky-50">
-            {scanning ? <Loader2 size={20} className="text-sky-700 animate-spin" /> : <Camera size={20} className="text-sky-700" />}
+            {scanning ? <Loader2 size={20} className="text-sky-700 animate-spin" aria-hidden="true" /> : <Camera size={20} className="text-sky-700" aria-hidden="true" />}
           </div>
           <div>
             <p className="text-sm font-semibold text-gray-900">{scanning ? 'Reading your receipt...' : 'Scan a receipt'}</p>

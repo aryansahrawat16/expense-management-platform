@@ -107,7 +107,7 @@ export default function Recurring() {
           <p className="p-6 text-sm text-gray-500">Loading...</p>
         ) : items.length === 0 ? (
           <div className="p-10 text-center text-gray-500">
-            <Repeat size={36} className="mx-auto mb-2 opacity-30" />
+            <Repeat size={36} className="mx-auto mb-2 opacity-30" aria-hidden="true" />
             <p className="font-medium">No recurring expenses yet</p>
           </div>
         ) : (
@@ -124,11 +124,11 @@ export default function Recurring() {
                 <span className="w-20 text-right font-semibold text-gray-900">{money(r.amount)}</span>
                 <button onClick={() => toggle(r)} aria-label={r.active ? `Pause ${r.title}` : `Resume ${r.title}`}
                   className="p-1.5 rounded-lg text-gray-500 hover:text-sky-700 hover:bg-sky-50 transition">
-                  {r.active ? <Pause size={16} /> : <Play size={16} />}
+                  {r.active ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
                 </button>
                 <button onClick={() => remove(r)} aria-label={`Delete ${r.title}`}
                   className="p-1.5 rounded-lg text-gray-500 hover:text-red-700 hover:bg-red-50 transition">
-                  <Trash2 size={16} />
+                  <Trash2 size={16} aria-hidden="true" />
                 </button>
               </li>
             ))}

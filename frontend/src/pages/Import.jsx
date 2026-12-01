@@ -64,8 +64,8 @@ export default function Import() {
         </p>
       </div>
 
-      <label className="flex flex-col items-center justify-center gap-2 bg-white border-2 border-dashed border-gray-300 rounded-xl p-8 cursor-pointer hover:border-sky-400 hover:bg-sky-50/40 transition">
-        <Upload size={28} className="text-gray-500" />
+      <label className="flex flex-col items-center justify-center gap-2 bg-white border-2 border-dashed border-gray-300 rounded-xl p-8 cursor-pointer focus-within:ring-2 focus-within:ring-sky-700 focus-within:ring-offset-2 hover:border-sky-400 hover:bg-sky-50/40 transition">
+        <Upload size={28} className="text-gray-500" aria-hidden="true" />
         <span className="text-sm font-medium text-gray-700">{busy && !preview ? 'Reading file...' : 'Choose a CSV file'}</span>
         <span className="text-xs text-gray-500">Max 2 MB, up to 2,000 transactions</span>
         <input type="file" accept=".csv,text/csv" onChange={handleFile} className="sr-only" />
@@ -77,7 +77,7 @@ export default function Import() {
         <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-b border-gray-100">
             <div className="flex items-center gap-2 text-sm text-gray-600">
-              <FileText size={16} />
+              <FileText size={16} aria-hidden="true" />
               <span className="font-medium text-gray-800">{fileName}</span>
               <span>- {preview.rows.length} expenses found, {preview.skipped} skipped ({preview.detected_format})</span>
             </div>
@@ -88,16 +88,17 @@ export default function Import() {
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
+              <caption className="sr-only">Transactions found in the file. Uncheck any you don't want to import.</caption>
               <thead className="bg-gray-50 text-gray-500 uppercase text-xs">
                 <tr>
-                  <th className="px-4 py-2 w-10">
+                  <th scope="col" className="px-4 py-2 w-10">
                     <input type="checkbox" aria-label="Select all" checked={selected.length === rows.length && rows.length > 0}
                       onChange={e => setRows(prev => prev.map(r => ({ ...r, include: e.target.checked })))} />
                   </th>
-                  <th className="px-4 py-2 text-left">Date</th>
-                  <th className="px-4 py-2 text-left">Description</th>
-                  <th className="px-4 py-2 text-left">Category</th>
-                  <th className="px-4 py-2 text-right">Amount</th>
+                  <th scope="col" className="px-4 py-2 text-left">Date</th>
+                  <th scope="col" className="px-4 py-2 text-left">Description</th>
+                  <th scope="col" className="px-4 py-2 text-left">Category</th>
+                  <th scope="col" className="px-4 py-2 text-right">Amount</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">

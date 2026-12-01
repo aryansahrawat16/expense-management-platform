@@ -74,8 +74,8 @@ export default function TrendsPanel({ trends, forecast }) {
               return (
                 <li key={c.category} className="flex items-center gap-2 text-sm">
                   {d.up
-                    ? <TrendingUp size={15} className="text-red-700 shrink-0" aria-label="increase" />
-                    : <TrendingDown size={15} className="text-green-700 shrink-0" aria-label="decrease" />}
+                    ? <TrendingUp size={15} className="text-red-700 shrink-0" aria-hidden="true" />
+                    : <TrendingDown size={15} className="text-green-700 shrink-0" aria-hidden="true" />}
                   <span className="font-medium text-gray-800">{c.category}</span>
                   <span className="text-gray-500">{d.text}</span>
                 </li>

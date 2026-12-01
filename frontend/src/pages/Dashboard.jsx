@@ -15,7 +15,7 @@ function StatCard({ icon: Icon, label, value, color }) {
   return (
     <div className="bg-white rounded-xl border border-gray-200 p-5 flex items-center gap-4">
       <div className={`p-3 rounded-xl ${color}`}>
-        <Icon size={22} className="text-white" />
+        <Icon size={22} className="text-white" aria-hidden="true" />
       </div>
       <div>
         <p className="text-sm text-gray-500">{label}</p>
@@ -121,12 +121,12 @@ export default function Dashboard() {
         <h2 className="text-lg font-semibold text-gray-900">Breakdown</h2>
         <button onClick={() => exportCSV(activeParams)}
           className="flex items-center gap-2 px-4 py-2 text-sm bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition text-gray-700">
-          <Download size={16} /> Export CSV
+          <Download size={16} aria-hidden="true" /> Export CSV
         </button>
       </div>
 
       <div className="bg-white rounded-xl border border-gray-200 p-4 flex flex-wrap items-center gap-3">
-        <Filter size={16} className="text-gray-500" />
+        <Filter size={16} className="text-gray-500" aria-hidden="true" />
         <select value={filters.category} onChange={setFilter('category')} className={inputCls} aria-label="Category">
           <option value="">All Categories</option>
           {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
@@ -137,7 +137,7 @@ export default function Dashboard() {
         {hasFilters && (
           <button onClick={() => setFilters({ category: '', start_date: '', end_date: '' })}
             className="flex items-center gap-1 text-xs text-gray-500 hover:text-red-500">
-            <X size={14} /> Clear
+            <X size={14} aria-hidden="true" /> Clear filters
           </button>
         )}
       </div>
@@ -150,7 +150,7 @@ export default function Dashboard() {
 
       {stats.category_breakdown.length === 0 ? (
         <div className="bg-white rounded-xl border border-gray-200 p-12 text-center text-gray-500">
-          <Receipt size={40} className="mx-auto mb-3 opacity-30" />
+          <Receipt size={40} className="mx-auto mb-3 opacity-30" aria-hidden="true" />
           <p className="font-medium">{hasFilters ? 'No expenses match these filters' : 'No expenses yet'}</p>
           <p className="text-sm mt-1">{hasFilters ? 'Try a different category or date range' : 'Add an expense and it will show up here'}</p>
         </div>

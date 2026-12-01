@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import usePageTitle from '../hooks/usePageTitle'
 import { getExpenses, deleteExpense, exportCSV } from '../api/expenses'
 import { Trash2, Pencil, Download, Filter, X } from 'lucide-react'
@@ -12,6 +12,8 @@ export default function Expenses() {
   const [filters, setFilters] = useState({ category: '', start_date: '', end_date: '' })
   const [applied, setApplied] = useState({})
   const [deleting, setDeleting] = useState(null)
+  const [announcement, setAnnouncement] = useState('')
+  const tableRef = useRef(null)
 
   const load = (params) => {
     setLoading(true)
@@ -33,13 +35,16 @@ export default function Expenses() {
     load(empty)
   }
 
-  const handleDelete = async (id) => {
-    if (!confirm('Delete this expense?')) return
-    setDeleting(id)
-    await deleteExpense(id)
-    setExpenses(prev => prev.filter(e => e.id !== id))
+  const handleDelete = async (expense) => {
+    if (!confirm(`Delete ${expense.title}?`)) return
+    setDeleting(expense.id)
+    await deleteExpense(expense.id)
+    setExpenses(prev => prev.filter(e => e.id !== expense.id))
     setDeleting(null)
+    setAnnouncement(`Deleted ${expense.title}`)
+    tableRef.current?.focus()
   }
+
 
   const handleExport = () => {
     const clean = Object.fromEntries(Object.entries(applied).filter(([, v]) => v))
@@ -50,11 +55,12 @@ export default function Expenses() {
 
   return (
     <div className="space-y-6">
+      <p role="status" className="sr-only">{announcement}</p>
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold text-gray-900">Expenses</h1>
         <div className="flex gap-2">
           <button onClick={handleExport} className="flex items-center gap-2 px-4 py-2 text-sm bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition text-gray-700">
-            <Download size={16} /> Export CSV
+            <Download size={16} aria-hidden="true" /> Export CSV
           </button>
           <Link to="/add" className="flex items-center gap-2 px-4 py-2 text-sm bg-sky-700 text-white rounded-lg hover:bg-sky-800 transition font-medium">
             + Add Expense
@@ -64,16 +70,18 @@ export default function Expenses() {
 
       <div className="bg-white rounded-xl border border-gray-200 p-4">
         <div className="flex items-center gap-2 mb-3">
-          <Filter size={16} className="text-gray-500" />
-          <span className="text-sm font-medium text-gray-700">Filter</span>
+          <Filter size={16} className="text-gray-500" aria-hidden="true" />
+          <h2 className="text-sm font-medium text-gray-700">Filter</h2>
           {hasFilters && (
-            <button onClick={clearFilters} className="ml-auto flex items-center gap-1 text-xs text-gray-500 hover:text-red-500">
-              <X size={14} /> Clear
+            <button onClick={clearFilters} className="ml-auto flex items-center gap-1 text-xs text-gray-600 hover:text-red-700">
+              <X size={14} aria-hidden="true" /> Clear filters
             </button>
           )}
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <label htmlFor="filter-category" className="sr-only">Category</label>
           <select
+            id="filter-category"
             value={filters.category}
             onChange={e => setFilters(f => ({ ...f, category: e.target.value }))}
             className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
@@ -81,9 +89,11 @@ export default function Expenses() {
             <option value="">All Categories</option>
             {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
           </select>
-          <input type="date" value={filters.start_date} onChange={e => setFilters(f => ({ ...f, start_date: e.target.value }))}
+          <label htmlFor="filter-from" className="sr-only">From date</label>
+          <input id="filter-from" type="date" value={filters.start_date} onChange={e => setFilters(f => ({ ...f, start_date: e.target.value }))}
             className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
-          <input type="date" value={filters.end_date} onChange={e => setFilters(f => ({ ...f, end_date: e.target.value }))}
+          <label htmlFor="filter-to" className="sr-only">To date</label>
+          <input id="filter-to" type="date" value={filters.end_date} onChange={e => setFilters(f => ({ ...f, end_date: e.target.value }))}
             className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
           <button onClick={applyFilters} className="bg-sky-700 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-sky-800 transition">
             Apply
@@ -93,21 +103,22 @@ export default function Expenses() {
 
       <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
         {loading ? (
-          <div className="text-center py-12 text-gray-500">Loading...</div>
+          <div role="status" className="text-center py-12 text-gray-500">Loading expenses...</div>
         ) : expenses.length === 0 ? (
           <div className="text-center py-12 text-gray-500">
             <p className="font-medium">No expenses found</p>
             <p className="text-sm mt-1">{hasFilters ? 'Try adjusting your filters' : 'Add your first expense!'}</p>
           </div>
         ) : (
-          <table className="w-full text-sm">
+          <table ref={tableRef} tabIndex={-1} className="w-full text-sm">
+            <caption className="sr-only">Your expenses, newest first</caption>
             <thead className="bg-gray-50 text-gray-500 uppercase text-xs">
               <tr>
-                <th className="px-4 py-3 text-left">Title</th>
-                <th className="px-4 py-3 text-left">Category</th>
-                <th className="px-4 py-3 text-left">Date</th>
-                <th className="px-4 py-3 text-right">Amount</th>
-                <th className="px-4 py-3" />
+                <th scope="col" className="px-4 py-3 text-left">Title</th>
+                <th scope="col" className="px-4 py-3 text-left">Category</th>
+                <th scope="col" className="px-4 py-3 text-left">Date</th>
+                <th scope="col" className="px-4 py-3 text-right">Amount</th>
+                <th className="px-4 py-3"><span className="sr-only">Actions</span></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
@@ -126,12 +137,12 @@ export default function Expenses() {
                   <td className="px-4 py-3 text-right font-semibold text-gray-900">${e.amount.toFixed(2)}</td>
                   <td className="px-4 py-3">
                     <div className="flex items-center justify-end gap-1">
-                      <Link to={`/edit/${e.id}`} className="p-1.5 rounded-lg text-gray-500 hover:text-sky-700 hover:bg-sky-50 transition">
-                        <Pencil size={15} />
+                      <Link to={`/edit/${e.id}`} aria-label={`Edit ${e.title}`} className="p-1.5 rounded-lg text-gray-500 hover:text-sky-700 hover:bg-sky-50 transition">
+                        <Pencil size={15} aria-hidden="true" />
                       </Link>
-                      <button onClick={() => handleDelete(e.id)} disabled={deleting === e.id}
+                      <button onClick={() => handleDelete(e)} disabled={deleting === e.id} aria-label={`Delete ${e.title}`}
                         className="p-1.5 rounded-lg text-gray-500 hover:text-red-700 hover:bg-red-50 transition disabled:opacity-40">
-                        <Trash2 size={15} />
+                        <Trash2 size={15} aria-hidden="true" />
                       </button>
                     </div>
                   </td>
