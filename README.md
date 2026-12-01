@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/aryansahrawat16/expense-management-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/aryansahrawat16/expense-management-platform/actions/workflows/ci.yml)
 
-Personal finance app for tracking spending. You can set monthly budgets per category, see how this month compares to last month, add recurring bills, import a bank statement CSV, and fill in expenses from a photo of a receipt.
+Personal finance app for tracking spending. You can set monthly budgets per category, see how this month compares to last month, add recurring bills, import a bank statement CSV, fill in expenses from a photo of a receipt, and see a forecast of this month's total from a small neural network.
 
 React (Vite, Tailwind, Recharts) frontend, FastAPI + SQLAlchemy backend, PostgreSQL, all run with Docker Compose. Tests are pytest and run on GitHub Actions.
 
@@ -29,6 +29,45 @@ Set a monthly limit for a category and it shows a progress bar for the current m
 
 ### Trends
 Shows a line chart of the last 6 months and how this month compares to last month. It also guesses where the month will end up based on what you've spent so far, and lists which categories went up or down the most.
+
+### Spending forecast
+The Trends panel shows a forecast for the current month, made by a small PyTorch model. It's trained on **synthetic data**, not real spending, since I don't have a dataset of real people's monthly totals. So the numbers below show the model learns the patterns I built into the data. They don't prove how it would do on real people.
+
+**Data** (`ml/data.py`): 400 fake users over 48 months, generated from a fixed seed. Each user gets:
+- a base spending level (lognormal, median around $1,600 a month)
+- fixed bills that are 20 to 50% of that and never change
+- a slow trend of roughly -7% to +13% a year
+- a December spike of 15 to 60% and a smaller July/August bump of up to 15%
+- month to month noise
+- about a 4% chance each month of a one-off purchase worth 0.5 to 2.5 times their base
+
+**Model** (`ml/model.py`): an MLP with two hidden layers of 32 (1,377 weights). The inputs are the last 6 monthly totals divided by their own average, plus sin and cos of the month being predicted. It predicts next month as a multiple of that average, which gets multiplied back into dollars. Dividing by the average means a $900/month user and a $4,000/month user look the same to the model, so it doesn't matter that real users won't match the synthetic spending levels.
+
+**Training and testing** (`ml/train.py`): every user gives 42 examples (months 1 to 6 predict month 7, months 2 to 7 predict month 8, and so on). Users are split 70/15/15 into train, validation and test, so nobody in the test set is seen during training. Training uses L1 loss and Adam, and stops once validation loss hasn't improved for 20 epochs. The baselines are scored on the same test examples. I ran 5 seeds, each with a different user split and starting weights.
+
+Results on the test users, mean over 5 seeds (min to max in brackets):
+
+| Method | MAE | MAPE |
+|---|---|---|
+| MLP | **$249.73** ($218 to $282) | **9.5%** (8.9 to 10.3) |
+| Last month | $421.01 ($369 to $476) | 18.2% (17.0 to 20.1) |
+| Average of last 3 months | $373.35 ($327 to $419) | 15.8% (14.9 to 17.3) |
+| Average of last 6 months | $341.61 ($295 to $382) | 14.4% (13.6 to 15.7) |
+
+That's 26.9% lower MAE than the best baseline (the 6 month average), between 25.9% and 30.2% depending on the seed. The gain isn't only December. The model also does better in the other months, mostly because it learned that a one-off purchase in the window usually doesn't repeat, while an average gets pulled up by it. Full numbers per seed are in `ml/metrics.json`.
+
+**In the app:** the trained weights are exported to `backend/forecast_weights.json`, and `backend/forecast.py` does the forward pass in plain Python, so the API doesn't need torch or numpy. `GET /insights/forecast` uses the 6 complete months before the current one, since the current month isn't over yet, and returns `null` if any of those months has no spending. The tests check that the plain Python version matches predictions torch made when the weights were exported.
+
+To retrain (needs Python 3.10 or newer):
+
+```bash
+cd ml
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python train.py
+```
+
+This rewrites `ml/metrics.json` and `backend/forecast_weights.json`. It takes about 30 seconds on a laptop CPU.
 
 ### Recurring expenses
 Weekly, monthly or yearly charges (Spotify, rent, gym, etc). There's no cron job. When you load a page the backend checks for anything that's due and adds it, so it still works if the server was asleep for a few days.
@@ -67,10 +106,15 @@ backend/
   auth.py          password hashing and JWT
   recurring.py     recurring charge dates
   stats.py         monthly totals used by budgets and trends
+  forecast.py      runs the exported forecast model
   importer.py      bank CSV parsing
   categories.py    categories and merchant keywords
   routers/         endpoints, one file per feature
   tests/
+ml/
+  data.py          synthetic spending data
+  model.py         forecast model and input features
+  train.py         training, baselines and evaluation
 frontend/src/
   pages/
   components/
