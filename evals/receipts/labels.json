@@ -1,0 +1,837 @@
+[
+  {
+    "id": "r01",
+    "file": "images/r01.jpg",
+    "store": "Bolt & Board Hardware",
+    "total": 53.65,
+    "date": "2026-03-23",
+    "date_format": "iso",
+    "category": "Shopping",
+    "condition": "rotated",
+    "layout": "thermal",
+    "tags": [
+      "rotated",
+      "cash_change"
+    ],
+    "font": "Courier New",
+    "split": "dev"
+  },
+  {
+    "id": "r02",
+    "file": "images/r02.jpg",
+    "store": "Seaside Inn & Suites",
+    "total": 681.19,
+    "date": "2026-01-05",
+    "date_format": "dd_mon_yy",
+    "category": "Travel",
+    "condition": "blurry",
+    "layout": "hotel",
+    "tags": [
+      "blurry",
+      "balance"
+    ],
+    "font": "Helvetica",
+    "split": "holdout"
+  },
+  {
+    "id": "r03",
+    "file": "images/r03.jpg",
+    "store": "Threadline Apparel",
+    "total": 383.67,
+    "date": "2026-03-19",
+    "date_format": "iso",
+    "category": "Shopping",
+    "condition": "clean",
+    "layout": "thermal",
+    "tags": [
+      "clean",
+      "cash_change"
+    ],
+    "font": "Courier New",
+    "split": "dev"
+  },
+  {
+    "id": "r04",
+    "file": "images/r04.jpg",
+    "store": "Seaside Inn & Suites",
+    "total": 428.81,
+    "date": "2026-11-27",
+    "date_format": "day_first_slash",
+    "category": "Travel",
+    "condition": "blurry",
+    "layout": "hotel",
+    "tags": [
+      "blurry",
+      "balance"
+    ],
+    "font": "Georgia",
+    "split": "holdout"
+  },
+  {
+    "id": "r05",
+    "file": "images/r05.jpg",
+    "store": "Westdale Campus Store",
+    "total": 1904.16,
+    "date": "2026-04-17",
+    "date_format": "long",
+    "category": "Education",
+    "condition": "clean",
+    "layout": "thermal",
+    "tags": [
+      "clean",
+      "long"
+    ],
+    "font": "Monaco",
+    "split": "holdout"
+  },
+  {
+    "id": "r06",
+    "file": "images/r06.jpg",
+    "store": "Fresh Valley Grocers",
+    "total": 42.77,
+    "date": "2026-04-29",
+    "date_format": "us_slash",
+    "category": "Food & Dining",
+    "condition": "low_contrast",
+    "layout": "thermal",
+    "tags": [
+      "low_contrast"
+    ],
+    "font": "Monaco",
+    "split": "dev"
+  },
+  {
+    "id": "r07",
+    "file": "images/r07.jpg",
+    "store": "Northside Plumbing & Heating",
+    "total": 450.94,
+    "date": "2026-10-24",
+    "date_format": "long",
+    "category": "Housing",
+    "condition": "clean",
+    "layout": "invoice",
+    "tags": [
+      "clean"
+    ],
+    "font": "Helvetica",
+    "split": "dev"
+  },
+  {
+    "id": "r08",
+    "file": "images/r08.jpg",
+    "store": "Bean There Cafe",
+    "total": 11.9,
+    "date": "2026-05-19",
+    "date_format": "iso",
+    "category": "Food & Dining",
+    "condition": "clean",
+    "layout": "restaurant",
+    "tags": [
+      "clean",
+      "tip"
+    ],
+    "font": "Monaco",
+    "split": "holdout"
+  },
+  {
+    "id": "r09",
+    "file": "images/r09.jpg",
+    "store": "Fresh Valley Grocers",
+    "total": 282.14,
+    "date": "2026-06-11",
+    "date_format": "weekday",
+    "category": "Food & Dining",
+    "condition": "rotated",
+    "layout": "thermal",
+    "tags": [
+      "rotated",
+      "long"
+    ],
+    "font": "Monaco",
+    "split": "dev"
+  },
+  {
+    "id": "r10",
+    "file": "images/r10.jpg",
+    "store": "The Copper Pot Bistro",
+    "total": 107.14,
+    "date": "2026-09-26",
+    "date_format": "day_first_slash",
+    "category": "Food & Dining",
+    "condition": "blurry",
+    "layout": "restaurant",
+    "tags": [
+      "blurry",
+      "suggested_tip"
+    ],
+    "font": "Menlo",
+    "split": "dev"
+  },
+  {
+    "id": "r11",
+    "file": "images/r11.jpg",
+    "store": "Metro Cab Co.",
+    "total": 48.14,
+    "date": "2026-09-13",
+    "date_format": "weekday",
+    "category": "Transportation",
+    "condition": "low_contrast",
+    "layout": "restaurant",
+    "tags": [
+      "low_contrast",
+      "tip"
+    ],
+    "font": "Courier New",
+    "split": "dev"
+  },
+  {
+    "id": "r12",
+    "file": "images/r12.jpg",
+    "store": "QuickShip Postal Outlet",
+    "total": 43.15,
+    "date": "2026-03-22",
+    "date_format": "us_slash",
+    "category": "Other",
+    "condition": "blurry",
+    "layout": "thermal",
+    "tags": [
+      "blurry",
+      "cash_change"
+    ],
+    "font": "Menlo",
+    "split": "dev"
+  },
+  {
+    "id": "r13",
+    "file": "images/r13.jpg",
+    "store": "Metro Cab Co.",
+    "total": 40.49,
+    "date": "2026-05-18",
+    "date_format": "long",
+    "category": "Transportation",
+    "condition": "blurry",
+    "layout": "restaurant",
+    "tags": [
+      "blurry",
+      "tip"
+    ],
+    "font": "Andale Mono",
+    "split": "dev"
+  },
+  {
+    "id": "r14",
+    "file": "images/r14.jpg",
+    "store": "Bright Smile Dental",
+    "total": 426.71,
+    "date": "2026-07-20",
+    "date_format": "long",
+    "category": "Health & Medical",
+    "condition": "clean",
+    "layout": "invoice",
+    "tags": [
+      "clean"
+    ],
+    "font": "Georgia",
+    "split": "holdout"
+  },
+  {
+    "id": "r15",
+    "file": "images/r15.jpg",
+    "store": "Northline Fuel",
+    "total": 64.25,
+    "date": "2026-03-25",
+    "date_format": "us_slash",
+    "category": "Transportation",
+    "condition": "clean",
+    "layout": "gas",
+    "tags": [
+      "clean"
+    ],
+    "font": "Monaco",
+    "split": "dev"
+  },
+  {
+    "id": "r16",
+    "file": "images/r16.jpg",
+    "store": "SkyLink Airways",
+    "total": 246.97,
+    "date": "2026-09-30",
+    "date_format": "dd_mon_yy",
+    "category": "Travel",
+    "condition": "low_contrast",
+    "layout": "thermal",
+    "tags": [
+      "low_contrast",
+      "discount"
+    ],
+    "font": "Monaco",
+    "split": "dev"
+  },
+  {
+    "id": "r17",
+    "file": "images/r17.jpg",
+    "store": "Bean There Cafe",
+    "total": 37.37,
+    "date": "2026-09-20",
+    "date_format": "iso",
+    "category": "Food & Dining",
+    "condition": "rotated",
+    "layout": "restaurant",
+    "tags": [
+      "rotated",
+      "suggested_tip"
+    ],
+    "font": "Menlo",
+    "split": "holdout"
+  },
+  {
+    "id": "r18",
+    "file": "images/r18.jpg",
+    "store": "Summit Tutoring Centre",
+    "total": 170.16,
+    "date": "2026-06-22",
+    "date_format": "us_slash",
+    "category": "Education",
+    "condition": "clean",
+    "layout": "invoice",
+    "tags": [
+      "clean"
+    ],
+    "font": "Verdana",
+    "split": "dev"
+  },
+  {
+    "id": "r19",
+    "file": "images/r19.jpg",
+    "store": "Maple Mobile",
+    "total": 46.63,
+    "date": "2026-09-24",
+    "date_format": "us_slash",
+    "category": "Utilities",
+    "condition": "rotated",
+    "layout": "bill",
+    "tags": [
+      "rotated",
+      "balance"
+    ],
+    "font": "Helvetica",
+    "split": "dev"
+  },
+  {
+    "id": "r20",
+    "file": "images/r20.jpg",
+    "store": "Pinfall Bowling Lanes",
+    "total": 143.58,
+    "date": "2026-05-19",
+    "date_format": "weekday",
+    "category": "Entertainment",
+    "condition": "low_contrast",
+    "layout": "thermal",
+    "tags": [
+      "low_contrast",
+      "cash_change"
+    ],
+    "font": "Andale Mono",
+    "split": "dev"
+  },
+  {
+    "id": "r21",
+    "file": "images/r21.jpg",
+    "store": "The Copper Pot Bistro",
+    "total": 137.34,
+    "date": "2026-02-17",
+    "date_format": "us_slash",
+    "category": "Food & Dining",
+    "condition": "low_contrast",
+    "layout": "restaurant",
+    "tags": [
+      "low_contrast",
+      "tip"
+    ],
+    "font": "Monaco",
+    "split": "dev"
+  },
+  {
+    "id": "r22",
+    "file": "images/r22.jpg",
+    "store": "Northside Plumbing & Heating",
+    "total": 340.39,
+    "date": "2026-02-25",
+    "date_format": "weekday",
+    "category": "Housing",
+    "condition": "rotated",
+    "layout": "invoice",
+    "tags": [
+      "rotated"
+    ],
+    "font": "Verdana",
+    "split": "dev"
+  },
+  {
+    "id": "r23",
+    "file": "images/r23.jpg",
+    "store": "Pinfall Bowling Lanes",
+    "total": 209.91,
+    "date": "2026-01-24",
+    "date_format": "day_first_slash",
+    "category": "Entertainment",
+    "condition": "low_contrast",
+    "layout": "thermal",
+    "tags": [
+      "low_contrast",
+      "cash_change"
+    ],
+    "font": "Monaco",
+    "split": "dev"
+  },
+  {
+    "id": "r24",
+    "file": "images/r24.jpg",
+    "store": "Starlight Cinemas",
+    "total": 17.03,
+    "date": "2026-07-31",
+    "date_format": "us_slash",
+    "category": "Entertainment",
+    "condition": "clean",
+    "layout": "thermal",
+    "tags": [
+      "clean",
+      "discount"
+    ],
+    "font": "Andale Mono",
+    "split": "dev"
+  },
+  {
+    "id": "r25",
+    "file": "images/r25.jpg",
+    "store": "Riverbend Hydro",
+    "total": 142.92,
+    "date": "2026-02-01",
+    "date_format": "dd_mon_yy",
+    "category": "Utilities",
+    "condition": "blurry",
+    "layout": "bill",
+    "tags": [
+      "blurry",
+      "balance"
+    ],
+    "font": "Georgia",
+    "split": "dev"
+  },
+  {
+    "id": "r26",
+    "file": "images/r26.jpg",
+    "store": "Starlight Cinemas",
+    "total": 30.2,
+    "date": "2026-04-13",
+    "date_format": "iso",
+    "category": "Entertainment",
+    "condition": "rotated",
+    "layout": "thermal",
+    "tags": [
+      "rotated"
+    ],
+    "font": "Monaco",
+    "split": "holdout"
+  },
+  {
+    "id": "r27",
+    "file": "images/r27.jpg",
+    "store": "SkyLink Airways",
+    "total": 50.58,
+    "date": "2026-06-14",
+    "date_format": "weekday",
+    "category": "Travel",
+    "condition": "blurry",
+    "layout": "thermal",
+    "tags": [
+      "blurry",
+      "discount"
+    ],
+    "font": "Menlo",
+    "split": "dev"
+  },
+  {
+    "id": "r28",
+    "file": "images/r28.jpg",
+    "store": "The Copper Pot Bistro",
+    "total": 135.26,
+    "date": "2026-07-14",
+    "date_format": "iso",
+    "category": "Food & Dining",
+    "condition": "clean",
+    "layout": "restaurant",
+    "tags": [
+      "clean",
+      "suggested_tip"
+    ],
+    "font": "Courier New",
+    "split": "dev"
+  },
+  {
+    "id": "r29",
+    "file": "images/r29.jpg",
+    "store": "Threadline Apparel",
+    "total": 285.19,
+    "date": "2026-01-29",
+    "date_format": "day_first_slash",
+    "category": "Shopping",
+    "condition": "low_contrast",
+    "layout": "thermal",
+    "tags": [
+      "low_contrast",
+      "discount"
+    ],
+    "font": "Andale Mono",
+    "split": "dev"
+  },
+  {
+    "id": "r30",
+    "file": "images/r30.jpg",
+    "store": "Bean There Cafe",
+    "total": 29.61,
+    "date": "2026-03-27",
+    "date_format": "us_slash",
+    "category": "Food & Dining",
+    "condition": "clean",
+    "layout": "restaurant",
+    "tags": [
+      "clean",
+      "tip"
+    ],
+    "font": "Courier New",
+    "split": "holdout"
+  },
+  {
+    "id": "r31",
+    "file": "images/r31.jpg",
+    "store": "Fresh Press Dry Cleaners",
+    "total": 119.98,
+    "date": "2026-05-14",
+    "date_format": "us_slash",
+    "category": "Other",
+    "condition": "blurry",
+    "layout": "thermal",
+    "tags": [
+      "blurry"
+    ],
+    "font": "Andale Mono",
+    "split": "dev"
+  },
+  {
+    "id": "r32",
+    "file": "images/r32.jpg",
+    "store": "Lakeside Pharmacy",
+    "total": 744.21,
+    "date": null,
+    "date_format": null,
+    "category": "Health & Medical",
+    "condition": "clean",
+    "layout": "thermal",
+    "tags": [
+      "clean",
+      "long"
+    ],
+    "font": "Courier New",
+    "split": "dev"
+  },
+  {
+    "id": "r33",
+    "file": "images/r33.jpg",
+    "store": "Maple Mobile",
+    "total": 53.24,
+    "date": "2026-02-27",
+    "date_format": "weekday",
+    "category": "Utilities",
+    "condition": "low_contrast",
+    "layout": "bill",
+    "tags": [
+      "low_contrast",
+      "balance"
+    ],
+    "font": "Arial",
+    "split": "dev"
+  },
+  {
+    "id": "r34",
+    "file": "images/r34.jpg",
+    "store": "Westdale Campus Store",
+    "total": 1804.17,
+    "date": "2026-11-10",
+    "date_format": "weekday",
+    "category": "Education",
+    "condition": "rotated",
+    "layout": "thermal",
+    "tags": [
+      "rotated",
+      "long",
+      "cash_change"
+    ],
+    "font": "Monaco",
+    "split": "dev"
+  },
+  {
+    "id": "r35",
+    "file": "images/r35.jpg",
+    "store": "Northline Fuel",
+    "total": 65.11,
+    "date": "2026-10-29",
+    "date_format": "day_first_slash",
+    "category": "Transportation",
+    "condition": "rotated",
+    "layout": "gas",
+    "tags": [
+      "rotated",
+      "cash_change"
+    ],
+    "font": "Andale Mono",
+    "split": "dev"
+  },
+  {
+    "id": "r36",
+    "file": "images/r36.jpg",
+    "store": "QuickShip Postal Outlet",
+    "total": 60.38,
+    "date": "2026-07-21",
+    "date_format": "us_slash",
+    "category": "Other",
+    "condition": "clean",
+    "layout": "thermal",
+    "tags": [
+      "clean"
+    ],
+    "font": "Menlo",
+    "split": "dev"
+  },
+  {
+    "id": "r37",
+    "file": "images/r37.jpg",
+    "store": "Circuit Hub Electronics",
+    "total": 471.81,
+    "date": "2026-11-12",
+    "date_format": "iso",
+    "category": "Shopping",
+    "condition": "clean",
+    "layout": "thermal",
+    "tags": [
+      "clean"
+    ],
+    "font": "Menlo",
+    "split": "dev"
+  },
+  {
+    "id": "r38",
+    "file": "images/r38.jpg",
+    "store": "Summit Tutoring Centre",
+    "total": 67.54,
+    "date": null,
+    "date_format": null,
+    "category": "Education",
+    "condition": "clean",
+    "layout": "invoice",
+    "tags": [
+      "clean"
+    ],
+    "font": "Georgia",
+    "split": "dev"
+  },
+  {
+    "id": "r39",
+    "file": "images/r39.jpg",
+    "store": "CityPark Parking",
+    "total": 62.38,
+    "date": null,
+    "date_format": null,
+    "category": "Transportation",
+    "condition": "blurry",
+    "layout": "thermal",
+    "tags": [
+      "blurry"
+    ],
+    "font": "Andale Mono",
+    "split": "dev"
+  },
+  {
+    "id": "r40",
+    "file": "images/r40.jpg",
+    "store": "Lakeside Pharmacy",
+    "total": 839.03,
+    "date": "2026-01-25",
+    "date_format": "long",
+    "category": "Health & Medical",
+    "condition": "low_contrast",
+    "layout": "thermal",
+    "tags": [
+      "low_contrast",
+      "long",
+      "discount"
+    ],
+    "font": "Andale Mono",
+    "split": "holdout"
+  },
+  {
+    "id": "r41",
+    "file": "images/r41.jpg",
+    "store": "Bolt & Board Hardware",
+    "total": 33.64,
+    "date": "2026-06-17",
+    "date_format": "us_slash",
+    "category": "Shopping",
+    "condition": "blurry",
+    "layout": "thermal",
+    "tags": [
+      "blurry"
+    ],
+    "font": "Andale Mono",
+    "split": "dev"
+  },
+  {
+    "id": "r42",
+    "file": "images/r42.jpg",
+    "store": "Harbourview Property Management",
+    "total": 1625.61,
+    "date": "2026-05-17",
+    "date_format": "dd_mon_yy",
+    "category": "Housing",
+    "condition": "rotated",
+    "layout": "bill",
+    "tags": [
+      "rotated",
+      "balance"
+    ],
+    "font": "Georgia",
+    "split": "dev"
+  },
+  {
+    "id": "r43",
+    "file": "images/r43.jpg",
+    "store": "Riverbend Hydro",
+    "total": 118.67,
+    "date": "2026-06-15",
+    "date_format": "dd_mon_yy",
+    "category": "Utilities",
+    "condition": "clean",
+    "layout": "bill",
+    "tags": [
+      "clean",
+      "balance"
+    ],
+    "font": "Georgia",
+    "split": "dev"
+  },
+  {
+    "id": "r44",
+    "file": "images/r44.jpg",
+    "store": "Northline Fuel",
+    "total": 92.27,
+    "date": "2026-01-24",
+    "date_format": "day_first_slash",
+    "category": "Transportation",
+    "condition": "blurry",
+    "layout": "gas",
+    "tags": [
+      "blurry"
+    ],
+    "font": "Courier New",
+    "split": "dev"
+  },
+  {
+    "id": "r45",
+    "file": "images/r45.jpg",
+    "store": "Harbourview Property Management",
+    "total": 1761.14,
+    "date": "2026-07-13",
+    "date_format": "us_slash",
+    "category": "Housing",
+    "condition": "clean",
+    "layout": "bill",
+    "tags": [
+      "clean",
+      "balance"
+    ],
+    "font": "Arial",
+    "split": "dev"
+  },
+  {
+    "id": "r46",
+    "file": "images/r46.jpg",
+    "store": "CityPark Parking",
+    "total": 65.08,
+    "date": "2026-06-06",
+    "date_format": "dd_mon_yy",
+    "category": "Transportation",
+    "condition": "clean",
+    "layout": "thermal",
+    "tags": [
+      "clean"
+    ],
+    "font": "Courier New",
+    "split": "dev"
+  },
+  {
+    "id": "r47",
+    "file": "images/r47.jpg",
+    "store": "Fresh Press Dry Cleaners",
+    "total": 47.4,
+    "date": "2026-08-24",
+    "date_format": "day_first_slash",
+    "category": "Other",
+    "condition": "low_contrast",
+    "layout": "thermal",
+    "tags": [
+      "low_contrast"
+    ],
+    "font": "Andale Mono",
+    "split": "holdout"
+  },
+  {
+    "id": "r48",
+    "file": "images/r48.jpg",
+    "store": "Bright Smile Dental",
+    "total": 383.51,
+    "date": "2026-04-23",
+    "date_format": "dd_mon_yy",
+    "category": "Health & Medical",
+    "condition": "rotated",
+    "layout": "invoice",
+    "tags": [
+      "rotated"
+    ],
+    "font": "Arial",
+    "split": "dev"
+  },
+  {
+    "id": "r49",
+    "file": "images/r49.jpg",
+    "store": "Circuit Hub Electronics",
+    "total": 1849.48,
+    "date": "2026-03-16",
+    "date_format": "us_slash",
+    "category": "Shopping",
+    "condition": "clean",
+    "layout": "thermal",
+    "tags": [
+      "clean",
+      "long"
+    ],
+    "font": "Andale Mono",
+    "split": "dev"
+  },
+  {
+    "id": "r50",
+    "file": "images/r50.jpg",
+    "store": "Fresh Valley Grocers",
+    "total": 20.83,
+    "date": "2026-08-16",
+    "date_format": "dd_mon_yy",
+    "category": "Food & Dining",
+    "condition": "rotated",
+    "layout": "thermal",
+    "tags": [
+      "rotated",
+      "discount"
+    ],
+    "font": "Courier New",
+    "split": "dev"
+  }
+]
