@@ -41,7 +41,7 @@ export default function Budgets() {
       <div>
         <h1 className="text-2xl font-bold text-gray-900">Budgets</h1>
         <p className="text-sm text-gray-500 mt-1">
-          Set a monthly limit per category. You'll get a warning at 80% and an alert when you go over. Limits reset on the 1st of each month.
+          Set a monthly limit per category. You'll get a warning at 80% (the small line on each bar) and an alert when you go over. Limits reset on the 1st of each month.
         </p>
       </div>
 

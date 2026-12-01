@@ -1,10 +1,20 @@
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
 import { TrendingUp, TrendingDown } from 'lucide-react'
 import { CHART_BLUE, money } from '../constants'
+import ChartFigure from './ChartFigure'
 
-const monthLabel = (ym) => {
+const monthLabel = (ym, month = 'short') => {
   const [y, m] = ym.split('-').map(Number)
-  return new Date(y, m - 1).toLocaleString('en-CA', { month: 'short' })
+  return new Date(y, m - 1).toLocaleString('en-CA', month === 'long' ? { month, year: 'numeric' } : { month })
+}
+
+function chartSummary(months) {
+  const first = months[0]
+  const last = months[months.length - 1]
+  const top = months.reduce((a, b) => (b.total > a.total ? b : a))
+  return `Line chart of monthly spending for the last ${months.length} months, from ${money(first.total)} in ` +
+    `${monthLabel(first.month, 'long')} to ${money(last.total)} in ${monthLabel(last.month, 'long')}. ` +
+    `Highest was ${monthLabel(top.month, 'long')} at ${money(top.total)}.`
 }
 
 function describeChange(c) {
@@ -51,7 +61,13 @@ export default function TrendsPanel({ trends, forecast }) {
         )}
       </div>
 
-      <div className="mt-4" aria-label="Monthly spending over the last six months">
+      <div className="mt-4">
+        <ChartFigure
+          summary={chartSummary(trends.months)}
+          tableTitle="Monthly spending"
+          columns={['Month', 'Spent']}
+          rows={trends.months.map(m => [monthLabel(m.month, 'long'), money(m.total)])}
+        >
         <ResponsiveContainer width="100%" height={200}>
           <LineChart data={data} margin={{ top: 8, right: 12, left: 4, bottom: 0 }}>
             <CartesianGrid vertical={false} stroke="#eceae6" />
@@ -63,6 +79,7 @@ export default function TrendsPanel({ trends, forecast }) {
               dot={{ r: 4, fill: CHART_BLUE, stroke: '#fff', strokeWidth: 2 }} activeDot={{ r: 5 }} />
           </LineChart>
         </ResponsiveContainer>
+        </ChartFigure>
       </div>
 
       {trends.categories.length > 0 && (

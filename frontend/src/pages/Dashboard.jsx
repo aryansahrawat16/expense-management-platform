@@ -8,6 +8,7 @@ import { getBudgets, getTrends, getForecast } from '../api/features'
 import { CATEGORIES, CHART_BLUE, inputCls, money } from '../constants'
 import BudgetBars from '../components/BudgetBars'
 import TrendsPanel from '../components/TrendsPanel'
+import ChartFigure from '../components/ChartFigure'
 
 const REFRESH_MS = 15000
 
@@ -160,6 +161,7 @@ export default function Dashboard() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div className="bg-white rounded-xl border border-gray-200 p-6">
             <h2 className="font-semibold text-gray-800 mb-4">Spending by Category</h2>
+            <ChartFigure summary={`Bar chart of spending by category. The largest is ${stats.category_breakdown[0].category} at ${money(stats.category_breakdown[0].total)}. Exact amounts are in the Category Breakdown table.`}>
             <ResponsiveContainer width="100%" height={barHeight}>
               <BarChart data={stats.category_breakdown} layout="vertical" margin={{ left: 8, right: 16 }}>
                 <CartesianGrid horizontal={false} stroke="#eceae6" />
@@ -171,6 +173,7 @@ export default function Dashboard() {
                 <Bar dataKey="total" fill={CHART_BLUE} radius={[0, 4, 4, 0]} barSize={16} />
               </BarChart>
             </ResponsiveContainer>
+            </ChartFigure>
           </div>
 
           <div className="bg-white rounded-xl border border-gray-200 p-6">

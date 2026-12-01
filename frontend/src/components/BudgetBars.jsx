@@ -2,6 +2,8 @@ import { CheckCircle2, AlertTriangle, XCircle, Trash2 } from 'lucide-react'
 import { STATUS, money } from '../constants'
 
 const ICONS = { ok: CheckCircle2, warning: AlertTriangle, over: XCircle }
+// stripes make an over-budget bar look different from a full one even without color
+const OVER_STRIPES = 'repeating-linear-gradient(135deg, rgba(255,255,255,0.45) 0 4px, transparent 4px 8px)'
 
 export default function BudgetBars({ budgets, onDelete }) {
   return (
@@ -25,9 +27,12 @@ export default function BudgetBars({ budgets, onDelete }) {
                 )}
               </span>
             </div>
-            <div className="h-2.5 rounded bg-gray-100 overflow-hidden" role="progressbar"
-              aria-valuenow={b.percent} aria-valuemin={0} aria-valuemax={100} aria-label={`${b.category} budget used`}>
-              <div className="h-full rounded transition-all" style={{ width: `${Math.min(b.percent, 100)}%`, background: s.color }} />
+            <div className="relative h-2.5 rounded bg-gray-100 overflow-hidden" role="progressbar"
+              aria-valuenow={Math.min(b.percent, 100)} aria-valuemin={0} aria-valuemax={100}
+              aria-valuetext={`${b.percent}% used, ${s.label.toLowerCase()}`} aria-label={`${b.category} budget`}>
+              <div className="h-full rounded transition-all"
+                style={{ width: `${Math.min(b.percent, 100)}%`, background: s.color, backgroundImage: b.status === 'over' ? OVER_STRIPES : undefined }} />
+              <div className="absolute inset-y-0 w-0.5 bg-gray-700/60" style={{ left: '80%' }} aria-hidden="true" />
             </div>
             <div className="flex justify-between text-xs text-gray-500 mt-1">
               <span>{money(b.spent)} of {money(b.monthly_limit)} ({b.percent}%)</span>
