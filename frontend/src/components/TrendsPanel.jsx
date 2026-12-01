@@ -14,15 +14,16 @@ function describeChange(c) {
   return { text: `${up ? 'up' : 'down'} ${Math.abs(c.change_pct)}% (${money(c.this_month)} vs ${money(c.last_month)})`, up }
 }
 
-export default function TrendsPanel({ trends }) {
+export default function TrendsPanel({ trends, forecast }) {
   const data = trends.months.map(m => ({ ...m, label: monthLabel(m.month) }))
   const up = trends.change_pct !== null && trends.change_pct > 0
+  const hasForecast = forecast?.predicted_total != null
 
   return (
     <div className="bg-white rounded-xl border border-gray-200 p-6">
       <h2 className="font-semibold text-gray-800">Spending Trends</h2>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
+      <div className={`grid grid-cols-1 gap-4 mt-4 ${hasForecast ? 'sm:grid-cols-4' : 'sm:grid-cols-3'}`}>
         <div>
           <p className="text-xs text-gray-500">This month</p>
           <p className="text-xl font-bold text-gray-900">{money(trends.this_month_total)}</p>
@@ -42,6 +43,12 @@ export default function TrendsPanel({ trends }) {
           <p className="text-xs text-gray-500">On pace for</p>
           <p className="text-xl font-bold text-gray-900">{money(trends.projected_month_total)}</p>
         </div>
+        {hasForecast && (
+          <div title="Predicted by a small neural network from your last 6 full months">
+            <p className="text-xs text-gray-500">Forecast for {new Date(`${forecast.month}-01T00:00`).toLocaleString('en-CA', { month: 'long' })}</p>
+            <p className="text-xl font-bold text-gray-900">{money(forecast.predicted_total)}</p>
+          </div>
+        )}
       </div>
 
       <div className="mt-4" aria-label="Monthly spending over the last six months">

@@ -8,6 +8,7 @@ export const saveBudget = (category, monthly_limit) =>
 export const deleteBudget = (id) => client.delete(`/budgets/${id}`)
 
 export const getTrends = (months = 6) => client.get('/insights/trends', { params: { months } }).then(data)
+export const getForecast = () => client.get('/insights/forecast').then(data)
 
 export const getRecurring = () => client.get('/recurring/').then(data)
 export const createRecurring = (body) => client.post('/recurring/', body).then(data)
