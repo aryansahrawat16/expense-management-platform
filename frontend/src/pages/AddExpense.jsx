@@ -78,7 +78,7 @@ export default function AddExpense() {
             {scanning ? <Loader2 size={20} className="text-sky-700 animate-spin" aria-hidden="true" /> : <Camera size={20} className="text-sky-700" aria-hidden="true" />}
           </div>
           <div>
-            <p className="text-sm font-semibold text-gray-900">{scanning ? 'Reading your receipt...' : 'Scan a receipt'}</p>
+            <p aria-live="polite" className="text-sm font-semibold text-gray-900">{scanning ? 'Reading your receipt...' : 'Scan a receipt'}</p>
             <p className="text-xs text-gray-500">{scanning ? 'Takes a few seconds' : 'Upload a photo to fill in the form'}</p>
           </div>
           <input type="file" accept="image/*" capture="environment" onChange={handleScan} disabled={scanning} className="sr-only" />
@@ -87,9 +87,9 @@ export default function AddExpense() {
 
       <div className="bg-white rounded-xl border border-gray-200 p-6">
         <form onSubmit={handleSubmit} className="space-y-4">
-          {error && <div className="bg-red-50 text-red-700 text-sm rounded-lg px-4 py-2">{error}</div>}
+          {error && <div role="alert" className="bg-red-50 text-red-700 text-sm rounded-lg px-4 py-2">{error}</div>}
           {scanned && (
-            <div className="flex items-center gap-2 bg-sky-50 text-sky-800 text-sm rounded-lg px-4 py-2">
+            <div role="status" className="flex items-center gap-2 bg-sky-50 text-sky-800 text-sm rounded-lg px-4 py-2">
               <Check size={16} aria-hidden="true" /> Filled in from the receipt, double check before saving.
             </div>
           )}

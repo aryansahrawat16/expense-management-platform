@@ -71,7 +71,11 @@ export default function Import() {
         <input type="file" accept=".csv,text/csv" onChange={handleFile} className="sr-only" />
       </label>
 
-      {error && <div className="bg-red-50 text-red-700 text-sm rounded-lg px-4 py-2">{error}</div>}
+      <p role="status" className="sr-only">
+        {preview ? `${preview.rows.length} transactions found, ${preview.skipped} skipped. Review them in the table below.` : busy ? 'Reading file...' : ''}
+      </p>
+
+      {error && <div role="alert" className="bg-red-50 text-red-700 text-sm rounded-lg px-4 py-2">{error}</div>}
 
       {preview && (
         <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">

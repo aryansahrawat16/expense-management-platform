@@ -94,7 +94,7 @@ export default function Recurring() {
             {saving ? 'Adding...' : 'Add recurring'}
           </button>
         </div>
-        {error && <p className="sm:col-span-6 text-sm text-red-700">{error}</p>}
+        {error && <p role="alert" className="sm:col-span-6 text-sm text-red-700">{error}</p>}
       </form>
 
       <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
@@ -104,7 +104,7 @@ export default function Recurring() {
           </div>
         )}
         {loading ? (
-          <p className="p-6 text-sm text-gray-500">Loading...</p>
+          <p role="status" className="p-6 text-sm text-gray-500">Loading recurring expenses...</p>
         ) : items.length === 0 ? (
           <div className="p-10 text-center text-gray-500">
             <Repeat size={36} className="mx-auto mb-2 opacity-30" aria-hidden="true" />

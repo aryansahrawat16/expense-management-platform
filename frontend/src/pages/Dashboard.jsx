@@ -83,22 +83,24 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {alerts.length > 0 && (
-        <div className="flex items-start gap-3 bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 text-sm text-amber-900">
-          <AlertTriangle size={18} className="shrink-0 mt-0.5" aria-hidden="true" />
-          <div>
-            <p className="font-medium">Budget alert</p>
-            <p>
-              {alerts.map((b, i) => (
-                <span key={b.id}>
-                  {i > 0 && ', '}
-                  {b.category} is {b.status === 'over' ? `over by ${money(-b.remaining)}` : `at ${b.percent}%`}
-                </span>
-              ))}
-            </p>
+      <div aria-live="polite">
+        {alerts.length > 0 && (
+          <div className="flex items-start gap-3 bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 text-sm text-amber-900">
+            <AlertTriangle size={18} className="shrink-0 mt-0.5" aria-hidden="true" />
+            <div>
+              <p className="font-medium">Budget alert</p>
+              <p>
+                {alerts.map((b, i) => (
+                  <span key={b.id}>
+                    {i > 0 && ', '}
+                    {b.category} is {b.status === 'over' ? `over by ${money(-b.remaining)}` : `at ${b.percent}%`}
+                  </span>
+                ))}
+              </p>
+            </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         <div className="xl:col-span-2">{trends && <TrendsPanel trends={trends} forecast={forecast} />}</div>
