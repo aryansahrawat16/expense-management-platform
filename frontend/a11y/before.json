@@ -1,0 +1,338 @@
+{
+  "label": "before",
+  "average": 90.4,
+  "axeRules": 14,
+  "axeElements": 77,
+  "pages": [
+    {
+      "name": "Login",
+      "path": "/login",
+      "lighthouse": {
+        "score": 89,
+        "failing": [
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "count": 2
+          },
+          {
+            "id": "landmark-one-main",
+            "title": "Document does not have a main landmark.",
+            "count": 1
+          }
+        ]
+      },
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": [
+            "wcag2aa",
+            "wcag143"
+          ],
+          "count": 2,
+          "example": "button"
+        }
+      ]
+    },
+    {
+      "name": "Register",
+      "path": "/register",
+      "lighthouse": {
+        "score": 89,
+        "failing": [
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "count": 2
+          },
+          {
+            "id": "landmark-one-main",
+            "title": "Document does not have a main landmark.",
+            "count": 1
+          }
+        ]
+      },
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": [
+            "wcag2aa",
+            "wcag143"
+          ],
+          "count": 2,
+          "example": "button"
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "path": "/dashboard",
+      "lighthouse": {
+        "score": 93,
+        "failing": [
+          {
+            "id": "aria-prohibited-attr",
+            "title": "Elements use prohibited ARIA attributes",
+            "count": 1
+          },
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "count": 3
+          }
+        ]
+      },
+      "axe": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "help": "Elements must only use permitted ARIA attributes",
+          "wcag": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "count": 1,
+          "example": ".mt-4:nth-child(3)"
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": [
+            "wcag2aa",
+            "wcag143"
+          ],
+          "count": 3,
+          "example": ".gap-1\\.5"
+        }
+      ]
+    },
+    {
+      "name": "Expenses",
+      "path": "/expenses",
+      "lighthouse": {
+        "score": 70,
+        "failing": [
+          {
+            "id": "button-name",
+            "title": "Buttons do not have an accessible name",
+            "count": 28
+          },
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "count": 2
+          },
+          {
+            "id": "label",
+            "title": "Form elements do not have associated labels",
+            "count": 2
+          },
+          {
+            "id": "link-name",
+            "title": "Links do not have a discernible name",
+            "count": 28
+          },
+          {
+            "id": "select-name",
+            "title": "Select elements do not have associated label elements.",
+            "count": 1
+          },
+          {
+            "id": "td-has-header",
+            "title": "`<td>` elements in a large `<table>` do not have table headers.",
+            "count": 1
+          }
+        ]
+      },
+      "axe": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "help": "Buttons must have discernible text",
+          "wcag": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "count": 28,
+          "example": "tr:nth-child(1) > td:nth-child(5) > .justify-end.gap-1.items-center > .disabled\\:opacity-40.hover\\:text-red-600.hover\\:bg-red-50"
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": [
+            "wcag2aa",
+            "wcag143"
+          ],
+          "count": 2,
+          "example": ".gap-2.flex > .bg-sky-600.text-white.hover\\:bg-sky-700"
+        },
+        {
+          "id": "label",
+          "impact": "critical",
+          "help": "Form elements must have labels",
+          "wcag": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "count": 2,
+          "example": "input:nth-child(2)"
+        },
+        {
+          "id": "link-name",
+          "impact": "serious",
+          "help": "Links must have discernible text",
+          "wcag": [
+            "wcag2a",
+            "wcag244",
+            "wcag412"
+          ],
+          "count": 28,
+          "example": "a[href=\"/edit/26\"]"
+        },
+        {
+          "id": "select-name",
+          "impact": "critical",
+          "help": "Select element must have an accessible name",
+          "wcag": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "count": 1,
+          "example": "select"
+        }
+      ]
+    },
+    {
+      "name": "Add expense",
+      "path": "/add",
+      "lighthouse": {
+        "score": 95,
+        "failing": [
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "count": 2
+          }
+        ]
+      },
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": [
+            "wcag2aa",
+            "wcag143"
+          ],
+          "count": 2,
+          "example": ".text-gray-400"
+        }
+      ]
+    },
+    {
+      "name": "Budgets",
+      "path": "/budgets",
+      "lighthouse": {
+        "score": 96,
+        "failing": [
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "count": 1
+          }
+        ]
+      },
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": [
+            "wcag2aa",
+            "wcag143"
+          ],
+          "count": 1,
+          "example": ".bg-sky-600"
+        }
+      ]
+    },
+    {
+      "name": "Recurring",
+      "path": "/recurring",
+      "lighthouse": {
+        "score": 96,
+        "failing": [
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "count": 2
+          }
+        ]
+      },
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": [
+            "wcag2aa",
+            "wcag143"
+          ],
+          "count": 2,
+          "example": ".bg-sky-600"
+        }
+      ]
+    },
+    {
+      "name": "Import",
+      "path": "/import",
+      "lighthouse": {
+        "score": 95,
+        "failing": [
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "count": 1
+          }
+        ]
+      },
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": [
+            "wcag2aa",
+            "wcag143"
+          ],
+          "count": 1,
+          "example": ".text-xs.text-gray-400"
+        }
+      ]
+    },
+    {
+      "name": "Import review",
+      "path": "/import (after upload)",
+      "lighthouse": null,
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": [
+            "wcag2aa",
+            "wcag143"
+          ],
+          "count": 2,
+          "example": ".text-gray-400.text-xs"
+        }
+      ]
+    }
+  ]
+}
