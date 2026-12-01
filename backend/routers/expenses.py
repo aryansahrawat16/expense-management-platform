@@ -2,11 +2,12 @@ import csv
 import io
 from datetime import date
 from typing import Optional
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 from sqlalchemy import func
 from database import get_db
+from stats import shift_month
 import models, schemas
 from auth import get_current_user
 from recurring import get_synced_user
@@ -33,14 +34,20 @@ def expense_query(db: Session, user: models.User, category: Optional[str] = None
 
 @router.get("/", response_model=list[schemas.ExpenseOut])
 def list_expenses(
+    response: Response,
     category: Optional[str] = Query(None),
     start_date: Optional[date] = Query(None),
     end_date: Optional[date] = Query(None),
+    limit: int = Query(50, ge=1, le=500),
+    offset: int = Query(0, ge=0),
     db: Session = Depends(get_db),
     current_user: models.User = Depends(get_synced_user),
 ):
-    return expense_query(db, current_user, category, start_date, end_date)\
-        .order_by(models.Expense.date.desc()).all()
+    q = expense_query(db, current_user, category, start_date, end_date)
+    count, amount = q.with_entities(func.count(models.Expense.id), func.coalesce(func.sum(models.Expense.amount), 0)).one()
+    response.headers["X-Total-Count"] = str(count)
+    response.headers["X-Total-Amount"] = f"{amount:.2f}"
+    return q.order_by(models.Expense.date.desc(), models.Expense.id.desc()).offset(offset).limit(limit).all()
 
 @router.post("/", response_model=schemas.ExpenseOut, status_code=201)
 def create_expense(expense_in: schemas.ExpenseCreate, db: Session = Depends(get_db),
@@ -60,26 +67,21 @@ def dashboard(
     current_user: models.User = Depends(get_synced_user),
 ):
     today = date.today()
-    all_expenses = expense_query(db, current_user, category, start_date, end_date).all()
-    total_spent = sum(e.amount for e in all_expenses)
-    total_this_month = sum(
-        e.amount for e in all_expenses
-        if e.date.year == today.year and e.date.month == today.month
+    q = expense_query(db, current_user, category, start_date, end_date)
+    amount = func.coalesce(func.sum(models.Expense.amount), 0)
+    by_category = q.with_entities(models.Expense.category, amount, func.count(models.Expense.id))\
+        .group_by(models.Expense.category).all()
+    this_month = q.filter(models.Expense.date >= shift_month(today, 0), models.Expense.date < shift_month(today, 1))\
+        .with_entities(amount).scalar()
+
+    category_breakdown = sorted(
+        (schemas.CategorySummary(category=c, total=round(float(t), 2), count=n) for c, t, n in by_category),
+        key=lambda c: -c.total,
     )
-    category_map: dict[str, dict] = {}
-    for e in all_expenses:
-        if e.category not in category_map:
-            category_map[e.category] = {"total": 0.0, "count": 0}
-        category_map[e.category]["total"] += e.amount
-        category_map[e.category]["count"] += 1
-    category_breakdown = [
-        schemas.CategorySummary(category=k, total=round(v["total"], 2), count=v["count"])
-        for k, v in sorted(category_map.items(), key=lambda x: -x[1]["total"])
-    ]
     return schemas.DashboardStats(
-        total_spent=round(total_spent, 2),
-        total_this_month=round(total_this_month, 2),
-        total_expenses=len(all_expenses),
+        total_spent=round(sum(float(t) for _, t, _ in by_category), 2),
+        total_this_month=round(float(this_month), 2),
+        total_expenses=sum(n for _, _, n in by_category),
         category_breakdown=category_breakdown,
     )
 

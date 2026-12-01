@@ -30,6 +30,12 @@ export interface ExpenseFilters {
   end_date?: string
 }
 
+export interface ExpensePage {
+  items: Expense[]
+  total: number
+  totalAmount: number
+}
+
 // FastAPI errors are either a message or a list of validation problems
 export interface ApiError {
   response?: { status?: number; data?: { detail?: string | { msg: string }[] } }

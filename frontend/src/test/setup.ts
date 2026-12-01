@@ -37,7 +37,7 @@ beforeEach(() => {
   vi.mocked(authApi.login).mockResolvedValue({ access_token: 'test-token', token_type: 'bearer' })
   vi.mocked(authApi.register).mockResolvedValue(data.user)
   vi.mocked(expensesApi.getDashboard).mockResolvedValue(data.dashboard)
-  vi.mocked(expensesApi.getExpenses).mockResolvedValue(data.expenses)
+  vi.mocked(expensesApi.getExpenses).mockResolvedValue({ items: data.expenses, total: data.expenses.length, totalAmount: 1330 })
   vi.mocked(expensesApi.getExpense).mockResolvedValue(data.expenses[0])
   vi.mocked(expensesApi.createExpense).mockImplementation(async (body) => ({
     ...body, id: 99, notes: body.notes ?? '', owner_id: 1, created_at: '2026-12-01T00:00:00Z',

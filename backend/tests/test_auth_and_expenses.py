@@ -81,3 +81,49 @@ def test_csv_export_neutralises_formulas(client, auth, add_expense):
     assert "'=HYPERLINK" in text
     assert "'+cmd" in text
     assert text.splitlines()[0] == "ID,Title,Amount,Category,Date,Notes"
+
+
+def test_expense_list_is_paginated_with_totals_in_headers(client, auth, add_expense):
+    today = date.today()
+    for i in range(7):
+        add_expense(title=f"E{i}", amount=10 + i, date=today - timedelta(days=i))
+
+    r = client.get("/expenses/", params={"limit": 3}, headers=auth)
+    assert [e["title"] for e in r.json()] == ["E0", "E1", "E2"]
+    assert r.headers["X-Total-Count"] == "7"
+    assert r.headers["X-Total-Amount"] == "91.00"
+
+    r = client.get("/expenses/", params={"limit": 3, "offset": 6}, headers=auth)
+    assert [e["title"] for e in r.json()] == ["E6"]
+
+    r = client.get("/expenses/", params={"category": "Travel"}, headers=auth)
+    assert r.json() == [] and r.headers["X-Total-Count"] == "0" and r.headers["X-Total-Amount"] == "0.00"
+
+
+def test_expense_list_limits_are_validated(client, auth):
+    assert client.get("/expenses/", params={"limit": 0}, headers=auth).status_code == 422
+    assert client.get("/expenses/", params={"limit": 501}, headers=auth).status_code == 422
+    assert client.get("/expenses/", params={"offset": -1}, headers=auth).status_code == 422
+
+
+def test_dashboard_sql_totals_match_a_python_sum(client, auth, add_expense):
+    today = date.today()
+    rows = [(12.34, "Food & Dining", today), (0.66, "Food & Dining", today), (100, "Travel", today - timedelta(days=40)),
+            (5.5, "Other", today), (7.25, "Travel", today)]
+    for amount, category, d in rows:
+        add_expense(amount=amount, category=category, date=d)
+
+    d = client.get("/expenses/dashboard", headers=auth).json()
+    assert d["total_spent"] == round(sum(a for a, _, _ in rows), 2)
+    assert d["total_this_month"] == round(sum(a for a, _, dt in rows if (dt.year, dt.month) == (today.year, today.month)), 2)
+    assert d["total_expenses"] == 5
+    assert d["category_breakdown"] == [
+        {"category": "Travel", "total": 107.25, "count": 2},
+        {"category": "Food & Dining", "total": 13.0, "count": 2},
+        {"category": "Other", "total": 5.5, "count": 1},
+    ]
+
+
+def test_empty_dashboard(client, auth):
+    assert client.get("/expenses/dashboard", headers=auth).json() == {
+        "total_spent": 0, "total_this_month": 0, "total_expenses": 0, "category_breakdown": []}

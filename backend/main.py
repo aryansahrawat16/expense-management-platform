@@ -15,6 +15,7 @@ app.add_middleware(
     allow_origins=[o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",") if o.strip()],
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["X-Total-Count", "X-Total-Amount", "X-Request-ID"],
 )
 
 # added last so it runs first and also times CORS handling

@@ -9,6 +9,9 @@ import type { Expense, ExpenseFilters } from '../api/types'
 export default function Expenses() {
   usePageTitle('Expenses')
   const [expenses, setExpenses] = useState<Expense[]>([])
+  const [total, setTotal] = useState(0)
+  const [totalAmount, setTotalAmount] = useState(0)
+  const [loadingMore, setLoadingMore] = useState(false)
   const [loading, setLoading] = useState(true)
   const [filters, setFilters] = useState({ category: '', start_date: '', end_date: '' })
   const [applied, setApplied] = useState<ExpenseFilters>({})
@@ -19,10 +22,29 @@ export default function Expenses() {
   const load = (params: ExpenseFilters) => {
     setLoading(true)
     const clean = Object.fromEntries(Object.entries(params).filter(([, v]) => v))
-    getExpenses(clean).then(setExpenses).finally(() => setLoading(false))
+    getExpenses(clean).then(page => {
+      setExpenses(page.items)
+      setTotal(page.total)
+      setTotalAmount(page.totalAmount)
+    }).finally(() => setLoading(false))
   }
 
   useEffect(() => { load({}) }, [])
+
+  const loadMore = async () => {
+    setLoadingMore(true)
+    try {
+      const clean = Object.fromEntries(Object.entries(applied).filter(([, v]) => v))
+      const page = await getExpenses(clean, expenses.length)
+      const shown = expenses.length + page.items.length
+      setExpenses(prev => [...prev, ...page.items])
+      setTotal(page.total)
+      setTotalAmount(page.totalAmount)
+      setAnnouncement(`Showing ${shown} of ${page.total} expenses`)
+    } finally {
+      setLoadingMore(false)
+    }
+  }
 
   const applyFilters = () => {
     setApplied(filters)
@@ -41,6 +63,8 @@ export default function Expenses() {
     setDeleting(expense.id)
     await deleteExpense(expense.id)
     setExpenses(prev => prev.filter(e => e.id !== expense.id))
+    setTotal(t => t - 1)
+    setTotalAmount(a => a - expense.amount)
     setDeleting(null)
     setAnnouncement(`Deleted ${expense.title}`)
     tableRef.current?.focus()
@@ -153,15 +177,23 @@ export default function Expenses() {
             <tfoot className="bg-gray-50">
               <tr>
                 <td colSpan={3} className="px-4 py-3 text-sm text-gray-500 font-medium">
-                  {expenses.length} expense{expenses.length !== 1 ? 's' : ''}
+                  {total} expense{total !== 1 ? 's' : ''}
                 </td>
                 <td className="px-4 py-3 text-right font-bold text-gray-900">
-                  ${expenses.reduce((s, e) => s + e.amount, 0).toFixed(2)}
+                  ${totalAmount.toFixed(2)}
                 </td>
                 <td />
               </tr>
             </tfoot>
           </table>
+        )}
+        {!loading && expenses.length < total && (
+          <div className="border-t border-gray-100 p-3 text-center">
+            <button type="button" onClick={loadMore} disabled={loadingMore}
+              className="px-4 py-2 text-sm font-medium text-sky-800 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-60">
+              {loadingMore ? 'Loading...' : `Show more (${total - expenses.length} more)`}
+            </button>
+          </div>
         )}
       </div>
     </div>
