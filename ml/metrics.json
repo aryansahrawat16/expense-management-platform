@@ -1,0 +1,319 @@
+{
+  "data": {
+    "users": 400,
+    "months": 48,
+    "data_seed": 42,
+    "source": "synthetic (ml/data.py)"
+  },
+  "split": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15,
+    "by": "user"
+  },
+  "training": {
+    "loss": "L1 on scaled target",
+    "optimizer": "Adam",
+    "lr": 0.001,
+    "batch": 256,
+    "max_epochs": 300,
+    "patience": 20
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "exported_seed": 0,
+  "summary": {
+    "model": {
+      "mae": {
+        "mean": 249.73,
+        "min": 218.23,
+        "max": 282.42
+      },
+      "mape": {
+        "mean": 9.48,
+        "min": 8.87,
+        "max": 10.29
+      }
+    },
+    "last_month": {
+      "mae": {
+        "mean": 421.01,
+        "min": 369.11,
+        "max": 476.22
+      },
+      "mape": {
+        "mean": 18.23,
+        "min": 17.04,
+        "max": 20.05
+      }
+    },
+    "avg_3": {
+      "mae": {
+        "mean": 373.35,
+        "min": 327.41,
+        "max": 418.68
+      },
+      "mape": {
+        "mean": 15.83,
+        "min": 14.85,
+        "max": 17.28
+      }
+    },
+    "avg_6": {
+      "mae": {
+        "mean": 341.61,
+        "min": 294.85,
+        "max": 381.52
+      },
+      "mape": {
+        "mean": 14.4,
+        "min": 13.64,
+        "max": 15.7
+      }
+    },
+    "improvement_pct": {
+      "mean": 26.95,
+      "min": 25.88,
+      "max": 30.22
+    },
+    "best_baseline_by_seed": [
+      "avg_6",
+      "avg_6",
+      "avg_6",
+      "avg_6",
+      "avg_6"
+    ]
+  },
+  "runs": [
+    {
+      "seed": 0,
+      "users": {
+        "train": 280,
+        "val": 60,
+        "test": 60
+      },
+      "examples": {
+        "train": 11760,
+        "val": 2520,
+        "test": 2520
+      },
+      "best_epoch": 46,
+      "val_l1": 0.12660174071788788,
+      "test": {
+        "model": {
+          "mae": 218.2285595023673,
+          "mape": 9.157444939525671
+        },
+        "last_month": {
+          "mae": 369.10983730158733,
+          "mape": 17.567484225503875
+        },
+        "avg_3": {
+          "mae": 327.4093095238095,
+          "mape": 15.240893668087724
+        },
+        "avg_6": {
+          "mae": 294.84782738095237,
+          "mape": 13.643441013645196
+        }
+      },
+      "best_baseline": "avg_6",
+      "improvement_pct": 25.98603780098086,
+      "december_split": {
+        "model": {
+          "december_mae": 250.6227996398091,
+          "other_months_mae": 214.81863948789973
+        },
+        "avg_6": {
+          "december_mae": 422.6737708333333,
+          "other_months_mae": 281.39246491228073
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "users": {
+        "train": 280,
+        "val": 60,
+        "test": 60
+      },
+      "examples": {
+        "train": 11760,
+        "val": 2520,
+        "test": 2520
+      },
+      "best_epoch": 84,
+      "val_l1": 0.13256406784057617,
+      "test": {
+        "model": {
+          "mae": 260.22928709829677,
+          "mape": 9.576729843276345
+        },
+        "last_month": {
+          "mae": 427.85386507936505,
+          "mape": 18.10984478589139
+        },
+        "avg_3": {
+          "mae": 380.86123148148147,
+          "mape": 15.920940259945967
+        },
+        "avg_6": {
+          "mae": 351.08908201058205,
+          "mape": 14.601346722328588
+        }
+      },
+      "best_baseline": "avg_6",
+      "improvement_pct": 25.879413393307033,
+      "december_split": {
+        "model": {
+          "december_mae": 349.3689926970104,
+          "other_months_mae": 250.846160193169
+        },
+        "avg_6": {
+          "december_mae": 545.3452083333334,
+          "other_months_mae": 330.64106871345024
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "users": {
+        "train": 280,
+        "val": 60,
+        "test": 60
+      },
+      "examples": {
+        "train": 11760,
+        "val": 2520,
+        "test": 2520
+      },
+      "best_epoch": 117,
+      "val_l1": 0.12859974801540375,
+      "test": {
+        "model": {
+          "mae": 220.87981531066188,
+          "mape": 8.872726509979943
+        },
+        "last_month": {
+          "mae": 381.41796825396824,
+          "mape": 17.04454477557248
+        },
+        "avg_3": {
+          "mae": 339.80351984126986,
+          "mape": 14.852516146766515
+        },
+        "avg_6": {
+          "mae": 316.5418683862434,
+          "mape": 13.738546074293623
+        }
+      },
+      "best_baseline": "avg_6",
+      "improvement_pct": 30.220979475250637,
+      "december_split": {
+        "model": {
+          "december_mae": 301.2640342824645,
+          "other_months_mae": 212.41831857678793
+        },
+        "avg_6": {
+          "december_mae": 510.64750000000004,
+          "other_months_mae": 296.1096966374269
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "users": {
+        "train": 280,
+        "val": 60,
+        "test": 60
+      },
+      "examples": {
+        "train": 11760,
+        "val": 2520,
+        "test": 2520
+      },
+      "best_epoch": 178,
+      "val_l1": 0.12533487379550934,
+      "test": {
+        "model": {
+          "mae": 266.89646725069105,
+          "mape": 9.517960271357364
+        },
+        "last_month": {
+          "mae": 450.44248809523805,
+          "mape": 18.377256673458497
+        },
+        "avg_3": {
+          "mae": 400.0015013227513,
+          "mape": 15.855783964572733
+        },
+        "avg_6": {
+          "mae": 364.0596481481481,
+          "mape": 14.29319349297851
+        }
+      },
+      "best_baseline": "avg_6",
+      "improvement_pct": 26.688808109246448,
+      "december_split": {
+        "model": {
+          "december_mae": 405.5929347436213,
+          "other_months_mae": 252.29683909354048
+        },
+        "avg_6": {
+          "december_mae": 577.0488194444445,
+          "other_months_mae": 341.639735380117
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "users": {
+        "train": 280,
+        "val": 60,
+        "test": 60
+      },
+      "examples": {
+        "train": 11760,
+        "val": 2520,
+        "test": 2520
+      },
+      "best_epoch": 147,
+      "val_l1": 0.1334768682718277,
+      "test": {
+        "model": {
+          "mae": 282.4179509242399,
+          "mape": 10.29342760986301
+        },
+        "last_month": {
+          "mae": 476.21597619047617,
+          "mape": 20.050720985840336
+        },
+        "avg_3": {
+          "mae": 418.67947751322754,
+          "mape": 17.277211604883206
+        },
+        "avg_6": {
+          "mae": 381.5217592592592,
+          "mape": 15.702003669648997
+        }
+      },
+      "best_baseline": "avg_6",
+      "improvement_pct": 25.975925600530253,
+      "december_split": {
+        "model": {
+          "december_mae": 403.75950691618317,
+          "other_months_mae": 269.64515555666685
+        },
+        "avg_6": {
+          "december_mae": 587.0281458333334,
+          "other_months_mae": 359.8895080409357
+        }
+      }
+    }
+  ]
+}
