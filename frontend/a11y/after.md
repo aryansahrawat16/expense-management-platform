@@ -70,4 +70,11 @@ Automated tools only catch part of WCAG, so these were checked in Chrome with th
 
 - At 320px wide (the same as 400% zoom) every page fits without sideways scrolling. The sidebar turns into a Menu button (`aria-expanded`, closes after picking a page) and wide tables scroll inside their own box
 
+## Found later by the end-to-end tests
+
+The audit above checks each page in one state. The Playwright tests run axe in other states too, and they found two issues the audit didn't, both fixed:
+
+- `link-in-text-block` on the dashboard when there are no budgets yet. The "Set a monthly limit" link was only set apart by color, so inline links are now underlined.
+- `color-contrast` on the import review screen. Unchecked rows were faded to 50% opacity, which made their text too light. They now keep readable text with a light background, and the title is struck through.
+
 Not tested: a real screen reader (VoiceOver or NVDA).

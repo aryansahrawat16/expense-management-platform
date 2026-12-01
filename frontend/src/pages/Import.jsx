@@ -109,14 +109,14 @@ export default function Import() {
                 {rows.map((r, i) => {
                   const badge = SOURCE_BADGE[r.category_source]
                   return (
-                    <tr key={i} className={r.include ? '' : 'opacity-50'}>
+                    <tr key={i} className={r.include ? '' : 'bg-gray-50'}>
                       <td className="px-4 py-2 text-center">
                         <input type="checkbox" checked={r.include} onChange={e => update(i, { include: e.target.checked })}
                           aria-label={`Include ${r.title}`} />
                       </td>
                       <td className="px-4 py-2 text-gray-500 whitespace-nowrap">{r.date}</td>
                       <td className="px-4 py-2">
-                        <span className="font-medium text-gray-900">{r.title}</span>
+                        <span className={`font-medium ${r.include ? 'text-gray-900' : 'text-gray-600 line-through'}`}>{r.title}</span>
                         {r.duplicate && <span className="ml-2 text-xs text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded">Possible duplicate</span>}
                       </td>
                       <td className="px-4 py-2">

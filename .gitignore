@@ -10,3 +10,6 @@ __pycache__/
 
 evals/receipts/real/*
 !evals/receipts/real/README.md
+frontend/dist-e2e/
+frontend/test-results/
+frontend/playwright-report/

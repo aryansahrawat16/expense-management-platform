@@ -112,7 +112,7 @@ export default function Dashboard() {
           </div>
           {budgets.length === 0 ? (
             <p className="text-sm text-gray-500">
-              No budgets yet. <Link to="/budgets" className="text-sky-700 hover:underline">Set a monthly limit</Link> for a category to track it here.
+              No budgets yet. <Link to="/budgets" className="text-sky-700 underline hover:text-sky-900">Set a monthly limit</Link> for a category to track it here.
             </p>
           ) : (
             <BudgetBars budgets={budgets} />

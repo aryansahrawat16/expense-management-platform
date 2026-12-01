@@ -68,7 +68,7 @@ export default function Login() {
         </form>
         <p className="text-center text-sm text-gray-500 mt-6">
           No account?{' '}
-          <Link to="/register" className="text-sky-700 hover:underline font-medium">Create one</Link>
+          <Link to="/register" className="text-sky-700 underline hover:text-sky-900 font-medium">Create one</Link>
         </p>
       </div>
     </main>

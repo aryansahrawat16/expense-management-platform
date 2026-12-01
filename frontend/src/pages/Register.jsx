@@ -79,7 +79,7 @@ export default function Register() {
         </form>
         <p className="text-center text-sm text-gray-500 mt-6">
           Already have an account?{' '}
-          <Link to="/login" className="text-sky-700 hover:underline font-medium">Sign in</Link>
+          <Link to="/login" className="text-sky-700 underline hover:text-sky-900 font-medium">Sign in</Link>
         </p>
       </div>
     </main>
