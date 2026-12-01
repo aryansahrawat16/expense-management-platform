@@ -1,0 +1,86 @@
+{
+  "label": "after",
+  "average": 100,
+  "axeRules": 0,
+  "axeElements": 0,
+  "pages": [
+    {
+      "name": "Login",
+      "path": "/login",
+      "lighthouse": {
+        "score": 100,
+        "failing": []
+      },
+      "axe": []
+    },
+    {
+      "name": "Register",
+      "path": "/register",
+      "lighthouse": {
+        "score": 100,
+        "failing": []
+      },
+      "axe": []
+    },
+    {
+      "name": "Dashboard",
+      "path": "/dashboard",
+      "lighthouse": {
+        "score": 100,
+        "failing": []
+      },
+      "axe": []
+    },
+    {
+      "name": "Expenses",
+      "path": "/expenses",
+      "lighthouse": {
+        "score": 100,
+        "failing": []
+      },
+      "axe": []
+    },
+    {
+      "name": "Add expense",
+      "path": "/add",
+      "lighthouse": {
+        "score": 100,
+        "failing": []
+      },
+      "axe": []
+    },
+    {
+      "name": "Budgets",
+      "path": "/budgets",
+      "lighthouse": {
+        "score": 100,
+        "failing": []
+      },
+      "axe": []
+    },
+    {
+      "name": "Recurring",
+      "path": "/recurring",
+      "lighthouse": {
+        "score": 100,
+        "failing": []
+      },
+      "axe": []
+    },
+    {
+      "name": "Import",
+      "path": "/import",
+      "lighthouse": {
+        "score": 100,
+        "failing": []
+      },
+      "axe": []
+    },
+    {
+      "name": "Import review",
+      "path": "/import (after upload)",
+      "lighthouse": null,
+      "axe": []
+    }
+  ]
+}
