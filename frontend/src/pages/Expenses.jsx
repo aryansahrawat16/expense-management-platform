@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
+import usePageTitle from '../hooks/usePageTitle'
 import { getExpenses, deleteExpense, exportCSV } from '../api/expenses'
 import { Trash2, Pencil, Download, Filter, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { CATEGORIES, CATEGORY_COLORS } from '../constants'
 
 export default function Expenses() {
+  usePageTitle('Expenses')
   const [expenses, setExpenses] = useState([])
   const [loading, setLoading] = useState(true)
   const [filters, setFilters] = useState({ category: '', start_date: '', end_date: '' })

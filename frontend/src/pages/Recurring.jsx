@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import usePageTitle from '../hooks/usePageTitle'
 import { Pause, Play, Trash2, Repeat } from 'lucide-react'
 import { getRecurring, createRecurring, updateRecurring, deleteRecurring } from '../api/features'
 import { CATEGORIES, CATEGORY_COLORS, inputCls, money } from '../constants'
@@ -13,6 +14,7 @@ const errorText = (err) => {
 }
 
 export default function Recurring() {
+  usePageTitle('Recurring expenses')
   const [items, setItems] = useState([])
   const [loading, setLoading] = useState(true)
   const [form, setForm] = useState(empty)

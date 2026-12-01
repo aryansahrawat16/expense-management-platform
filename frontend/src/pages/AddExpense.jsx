@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import usePageTitle from '../hooks/usePageTitle'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Camera, Loader2, Check } from 'lucide-react'
 import { createExpense, updateExpense, getExpense } from '../api/expenses'
@@ -12,6 +13,7 @@ const fieldCls = 'w-full border border-gray-300 rounded-lg px-3 py-2 text-sm foc
 export default function AddExpense() {
   const { id } = useParams()
   const isEdit = Boolean(id)
+  usePageTitle(isEdit ? 'Edit expense' : 'Add expense')
   const [form, setForm] = useState(empty)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)

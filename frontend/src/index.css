@@ -15,3 +15,7 @@ body {
   outline: 2px solid #0369a1;
   outline-offset: 2px;
 }
+
+[tabindex="-1"]:focus-visible {
+  outline: none;
+}

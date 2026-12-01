@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import usePageTitle from '../hooks/usePageTitle'
 import { Link } from 'react-router-dom'
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts'
 import { DollarSign, Receipt, Calendar, Download, Filter, X, AlertTriangle } from 'lucide-react'
@@ -25,6 +26,7 @@ function StatCard({ icon: Icon, label, value, color }) {
 }
 
 export default function Dashboard() {
+  usePageTitle('Dashboard')
   const [stats, setStats] = useState(null)
   const [trends, setTrends] = useState(null)
   const [forecast, setForecast] = useState(null)
@@ -59,7 +61,7 @@ export default function Dashboard() {
     }
   }, [paramKey])
 
-  if (loading) return <div className="flex items-center justify-center h-64 text-gray-500">Loading...</div>
+  if (loading) return <div role="status" className="flex items-center justify-center h-64 text-gray-500">Loading dashboard...</div>
   if (!stats) return null
 
   const hasFilters = Object.keys(activeParams).length > 0

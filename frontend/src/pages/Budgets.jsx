@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
+import usePageTitle from '../hooks/usePageTitle'
 import { getBudgets, saveBudget, deleteBudget } from '../api/features'
 import { CATEGORIES, inputCls } from '../constants'
 import BudgetBars from '../components/BudgetBars'
 
 export default function Budgets() {
+  usePageTitle('Budgets')
   const [budgets, setBudgets] = useState([])
   const [loading, setLoading] = useState(true)
   const [category, setCategory] = useState(CATEGORIES[0])

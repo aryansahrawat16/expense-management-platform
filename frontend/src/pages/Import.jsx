@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import usePageTitle from '../hooks/usePageTitle'
 import { useNavigate } from 'react-router-dom'
 import { Upload, FileText } from 'lucide-react'
 import { previewImport, commitImport } from '../api/features'
@@ -12,6 +13,7 @@ const SOURCE_BADGE = {
 }
 
 export default function Import() {
+  usePageTitle('Import bank statement')
   const [preview, setPreview] = useState(null)
   const [rows, setRows] = useState([])
   const [fileName, setFileName] = useState('')
