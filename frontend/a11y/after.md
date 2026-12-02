@@ -58,21 +58,20 @@ No issues found.
 
 ## Checked by hand
 
-Automated tools only catch part of WCAG, so these were checked in Chrome with the keyboard:
+Automated tools only catch part of WCAG, so I checked these in Chrome with the keyboard:
 
 - Signing in with only Tab and Enter, with a visible focus ring on every control
 - "Skip to main content" shows on the first Tab and moves focus into the page
 - Changing pages sets a new page title and moves focus to the page heading
 - "Show as table" on the trends chart opens and closes with the keyboard, flips `aria-expanded`, and lists every month
-- Budget bars read as "Entertainment budget: 150% used, over budget", and the over and warning states differ by stripes, an 80% tick, an icon and a text label, not just color
+- Budget bars read as "Entertainment budget: 150% used, over budget", and the over and warning states differ in more than color: stripes, an 80% tick, an icon and a text label
 - The import upload box shows a focus ring when tabbed to, the review table has a caption, and each checkbox and dropdown is named after its row ("Include Starbucks", "Category for Starbucks")
 - The import result ("2 transactions found, 1 skipped") is announced through a status region
-
 - At 320px wide (the same as 400% zoom) every page fits without sideways scrolling. The sidebar turns into a Menu button (`aria-expanded`, closes after picking a page) and wide tables scroll inside their own box
 
 ## Found later by the end-to-end tests
 
-The audit above checks each page in one state. The Playwright tests run axe in other states too, and they found two issues the audit didn't, both fixed:
+The audit above checks each page in one state. The Playwright tests run axe in other states too, and they found two issues the audit missed. Both are fixed:
 
 - `link-in-text-block` on the dashboard when there are no budgets yet. The "Set a monthly limit" link was only set apart by color, so inline links are now underlined.
 - `color-contrast` on the import review screen. Unchecked rows were faded to 50% opacity, which made their text too light. They now keep readable text with a light background, and the title is struck through.

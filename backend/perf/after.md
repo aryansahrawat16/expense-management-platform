@@ -13,9 +13,9 @@ one user with 2,280 expenses over 2 years (`perf/seed.py`), PostgreSQL, uvicorn 
 
 ## What changed
 
-`/expenses/` was the slowest endpoint. The SQL wasn't the problem: it's one indexed query that takes about 0.4 ms (`EXPLAIN ANALYZE`), with no N+1. The time went into returning every expense the user has ever entered. For 2,280 rows that meant building ORM objects (about 7 ms), Pydantic validation (5 ms) and JSON encoding (5 ms), and a 400 KB response that grows with the account's history.
+`/expenses/` was the slowest endpoint. It runs one indexed query that takes about 0.4 ms (`EXPLAIN ANALYZE`) and has no N+1, so the database wasn't the issue. The time went into returning every expense the user has ever entered. For 2,280 rows that meant building ORM objects (about 7 ms), Pydantic validation (5 ms) and JSON encoding (5 ms), and a 400 KB response that grows with the account's history.
 
 - `/expenses/` now returns 50 rows at a time (`limit` up to 500, `offset`). The count and sum of the whole filtered list come back in `X-Total-Count` and `X-Total-Amount`, worked out with SQL `COUNT`/`SUM`. The Expenses page has a "Show more" button.
 - `/expenses/dashboard` had the same problem on a smaller scale. It loaded every row into Python just to add them up. It now uses SQL `SUM`/`COUNT` with `GROUP BY category`.
 
-The same script and data were used for both runs. The script hits `/expenses/` with the default page size, which is what the Expenses page requests.
+Both runs used the same script and data. The script hits `/expenses/` with the default page size, which is what the Expenses page requests.

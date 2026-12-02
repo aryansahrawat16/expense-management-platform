@@ -172,15 +172,15 @@ GitHub Actions runs on every push: backend tests, a strict TypeScript check, the
 
 ## Accessibility
 
-Every page was audited with Lighthouse and axe-core against WCAG 2.2 AA (`frontend/a11y/`). The average Lighthouse accessibility score went from 90.4 to 100, and axe went from 14 violations on 77 elements to 0. Details and what was checked by hand are in `frontend/a11y/after.md`.
+`frontend/a11y/audit.mjs` runs Lighthouse and axe-core on every page against WCAG 2.2 AA. The average Lighthouse accessibility score went from 90.4 to 100, and axe went from 14 violations on 77 elements to 0. `frontend/a11y/after.md` has the per-page scores and the things I checked by hand with a keyboard.
 
-axe runs in CI two ways, and any violation fails the build:
+axe also runs in CI, and any violation fails the build:
 - Vitest runs axe on every page and on the import review screen (jsdom, so color contrast is skipped there)
 - Playwright runs axe in a real browser at each step of the end-to-end flows, which includes color contrast
 
 ## Performance
 
-`GET /health` checks the database, and every request is logged as one JSON line with a request id, path, route, status and duration. The request id is also returned in an `X-Request-ID` header.
+`GET /health` checks that the database answers. Every request writes one JSON log line with a request id, path, route, status and duration, and the response carries the same id in an `X-Request-ID` header so an error report can be matched to its log line.
 
 `backend/perf/load_test.py` calls the main endpoints 200 times each for a seeded user with 2 years of data (2,280 expenses) on Postgres:
 
@@ -192,7 +192,7 @@ axe runs in CI two ways, and any violation fails the build:
 | `GET /budgets/` | 3.1 ms | 2.3 ms |
 | `GET /insights/forecast` | 3.4 ms | 2.5 ms |
 
-The expense list returned every row the user had ever entered (400 KB). The query itself took 0.4 ms, but building, validating and encoding 2,280 rows did not. It now returns pages of 50, with totals worked out in SQL. The dashboard was summing every row in Python and now uses `SUM`/`GROUP BY`. Full results are in `backend/perf/before.md` and `after.md`. These were measured on a laptop, so the absolute numbers will differ elsewhere.
+The expense list used to return every row the user had ever entered, about 400 KB for this account. The query took 0.4 ms; most of the time went into turning 2,280 rows into objects, validating them and encoding the JSON. It now returns 50 rows at a time and works out the totals in SQL. The dashboard was adding up every row in Python and now uses `SUM`/`GROUP BY`. Full results are in `backend/perf/before.md` and `after.md`. I measured on a laptop, so expect different absolute numbers on other machines.
 
 ## Deploying
 
